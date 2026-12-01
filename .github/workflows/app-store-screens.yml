@@ -8,7 +8,8 @@ name: App Store screenshots
 # request run there could reach TestFlight, and a screenshot that doesn't fit would hold back a real build.
 on:
   push:
-    branches: [main]
+    # store/family-standard: the branch where the family standard is reviewed. A run there makes the same artifact.
+    branches: [main, store/family-standard]
     paths:
       - design/app-store/**
       - tests/app-store-screens.mjs
