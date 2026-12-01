@@ -2,6 +2,8 @@ name: App Store screenshots
 
 # Frames Cowdrey One's App Store screenshots on the Cowdrey family standard (design/app-store) and publishes them as a
 # run artifact, for review only. It has no secrets and never sends anything to App Store Connect or Google Play.
+# The iPhone and iPad pictures are the real app in the iOS Simulator, with iOS's own status bar: a Simulator build
+# here needs no signing and no Apple account. The Mac pictures are the web app captured as the Mac app.
 # Kept apart from ios-app.yml on purpose: testflight-public.yml follows every completed "iPhone app" run, so a pull
 # request run there could reach TestFlight, and a screenshot that doesn't fit would hold back a real build.
 on:
@@ -10,6 +12,8 @@ on:
     paths:
       - design/app-store/**
       - tests/app-store-screens.mjs
+      - tests/app-store-simulator.sh
+      - desktop/**
       - web/**
       - package.json
       - package-lock.json
@@ -18,6 +22,8 @@ on:
     paths:
       - design/app-store/**
       - tests/app-store-screens.mjs
+      - tests/app-store-simulator.sh
+      - desktop/**
       - web/**
       - package.json
       - package-lock.json
@@ -28,8 +34,79 @@ permissions:
   contents: read
 
 jobs:
+  simulator:
+    name: iPhone and iPad captures (iOS Simulator)
+    runs-on: macos-latest
+    timeout-minutes: 60
+    env:
+      IPHONEOS_DEPLOYMENT_TARGET: '16.0'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-ios-sim
+
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: desktop/src-tauri -> target
+          key: ios-simulator
+
+      - name: Install the Tauri command line tools
+        working-directory: desktop
+        run: npm ci
+
+      - name: Bundle the web app
+        working-directory: desktop
+        run: node build.mjs
+
+      # The same Xcode project ios-app.yml makes, with the apps' links Cowdrey One may ask iOS about.
+      - name: Create the Xcode project
+        working-directory: desktop
+        run: |
+          set -o pipefail
+          npx tauri ios init --ci
+          PLIST=$(find src-tauri/gen/apple -name Info.plist -path '*_iOS*' | head -1)
+          /usr/libexec/PlistBuddy -c "Delete :LSApplicationQueriesSchemes" "$PLIST" 2>/dev/null || true
+          /usr/libexec/PlistBuddy -c "Add :LSApplicationQueriesSchemes array" "$PLIST"
+          i=0
+          for s in $(node -e "global.window={};require('../web/catalog.js');console.log(window.CATALOG.apps.filter(a=>a.scheme).map(a=>a.scheme).join(' '))"); do
+            /usr/libexec/PlistBuddy -c "Add :LSApplicationQueriesSchemes:$i string $s" "$PLIST"; i=$((i+1))
+          done
+
+      # For the Simulator only: no certificate, no profile, no App Store Connect.
+      - name: Build the app for the iOS Simulator
+        working-directory: desktop
+        run: |
+          set -o pipefail
+          npx tauri ios build --target aarch64-sim --no-sign --ci
+          APP=$(find src-tauri/gen/apple/build -name '*.app' -path '*sim*' -maxdepth 3 | head -1)
+          [ -n "$APP" ] || { find src-tauri/gen/apple/build -maxdepth 4; exit 1; }
+          echo "APP=$PWD/$APP" >> "$GITHUB_ENV"
+          echo "Built $APP"
+
+      # New York time, as every Cowdrey frame shows: the Simulator takes the Mac's time zone when it starts.
+      - name: Use New York time
+        run: sudo ln -sf /usr/share/zoneinfo/America/New_York /etc/localtime && date
+
+      - name: Capture the screens in the Simulator
+        run: bash tests/app-store-simulator.sh "$APP" "$RUNNER_TEMP/captures"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: simulator-captures
+          path: ${{ runner.temp }}/captures/*.png
+          if-no-files-found: error
+
   screenshots:
     name: App Store screenshots (for review)
+    needs: simulator
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -43,11 +120,16 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
 
-      # Captures the app's screens (web/ in Chromium as the iPhone, iPad and Mac app, with iOS's 9:41 status bar
-      # drawn: there is no simulator capture yet), frames them on the family standard and checks every frame's
-      # type sizes and positions against it (design/app-store/check-measure.js). Copy that doesn't fit stops here.
-      - name: Capture and frame the screenshots
-        run: npm run screens
+      - uses: actions/download-artifact@v4
+        with:
+          name: simulator-captures
+          path: design/app-store/captures
+
+      # Frames the Simulator's iPhone and iPad captures, captures the Mac app (web/ in Chromium as the Mac app) and
+      # frames it, then checks every frame's type sizes and positions against the standard
+      # (design/app-store/check-measure.js). Copy that doesn't fit stops here.
+      - name: Frame the screenshots
+        run: npm run screens -- --native=iphone,ipad
 
       - name: Publish the frames for review
         uses: actions/upload-artifact@v4

@@ -382,6 +382,34 @@ async function open(ctx, url, errors, name) {
     await ctx.close();
   }
 
+  // The App Store screenshots: the Simulator launches the app with COWDREY_STORE_SCREEN (desktop/src-tauri/src/lib.rs).
+  console.log('App Store captures (iPhone app in the Simulator)');
+  for (const [screen, test] of Object.entries({
+    discover: async (p) => (await p.evaluate(() => document.querySelector('.carousel').scrollLeft)) > 0 && !(await p.$('.sheet')),
+    app: async (p) => /Bearings/.test(await p.textContent('.sheet')),
+    library: async (p) => !(await p.isHidden('#view-library')) && !(await p.$('.sheet')),
+    get: async (p) => /Meridian/.test(await p.textContent('.sheet')),
+    share: async (p) => !(await p.isHidden('#view-share')) && !(await p.$('.sheet')),
+  })) {
+    const { ctx } = await context(browser, base, { ...devices['iPhone 15 Pro'] }, current);
+    await ctx.addInitScript((s) => { window.COWDREY_STORE_SCREEN = s; }, screen);
+    await ctx.addInitScript(fakeNative, { installed: {} });
+    const p = await open(ctx, base, errors, 'store-' + screen);
+    await p.waitForTimeout(1000);
+    check(await test(p), `${screen}: opens on that screen, with the Terms taken as agreed`);
+    if (screen === 'library') check(await p.evaluate(() => new Date().getHours() === 9 && new Date().getMinutes() === 41 && Date.now() === new Date().getTime()), '… and its clock reads 9:41, as the status bar does');
+    await ctx.close();
+  }
+  {
+    const { ctx } = await context(browser, base, { ...devices['iPhone 15 Pro'] }, current);
+    await ctx.addInitScript((s) => { window.COWDREY_STORE_SCREEN = s; }, 'nothing');
+    const p = await open(ctx, base, errors, 'store-other');
+    await p.waitForTimeout(500);
+    check(!!(await p.$('.sheet')) && /Terms/.test(await p.textContent('.sheet')), 'any other value is ignored: the Terms still come first');
+    check(await p.evaluate(() => Date.now() - new Date(2020, 0, 1).getTime() > 0 && Math.abs(Date.now() - performance.timeOrigin - performance.now()) < 5000), '… and the clock is the real one');
+    await ctx.close();
+  }
+
   await browser.close();
   server.close();
   for (const e of errors) { failures++; console.log('  ✗ page error: ' + e); }

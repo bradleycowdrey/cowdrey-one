@@ -105,21 +105,29 @@ Optional effects, Bearings' own, available to every app:
 
 - Words: [`apps/cowdrey-one.json`](apps/cowdrey-one.json). Five frames each for iPhone, iPad and Mac (Cowdrey One has
   a Mac listing), named `<device>-<n>-<id>.png`, written to `docs/app-store/` with `measure.json`.
-- Raw captures: `tests/app-store-screens.mjs` captures the real web app in Chromium, with its iPhone, iPad and Mac
-  side stood in for as in `tests/e2e.cjs`, into `design/app-store/captures/` (not kept in git). They are not native
-  simulator captures, so it draws iOS's status bar (9:41, signal, Wi-Fi, full battery) in the top safe area.
+- Raw captures, into `design/app-store/captures/` (not kept in git):
+  - **iPhone and iPad:** the real app in the iOS Simulator (iPhone 6.9" Pro Max, iPad Pro 13"), with iOS's own status
+    bar set to 9:41, full signal, Wi-Fi and a full battery (`simctl status_bar`), by `tests/app-store-simulator.sh`.
+    It launches the app once per screen with `COWDREY_STORE_SCREEN` set (`desktop/src-tauri/src/lib.rs`), and the
+    app opens that screen with its clock at 9:41 (`web/app.js`, "App Store captures"). Nothing draws a status bar.
+  - **Mac:** `tests/app-store-screens.mjs` captures the real web app in Chromium as the Mac app, its native side stood
+    in for as in `tests/e2e.cjs`. (Run without `--native`, it captures the iPhone and iPad there too, as a local
+    preview with no status bar: those are not for the store.)
 - No "free", prices, beta or TestFlight in the words: App Review turns down screenshots with them.
 
 ## 9. Making the frames
 
 ```
 npm ci && npx playwright install chromium
-npm run screens                 # captures, frames into docs/app-store, then checks measure.json against the standard
+tests/app-store-simulator.sh "<Cowdrey One.app for the Simulator>" design/app-store/captures   # macOS with Xcode
+npm run screens -- --native=iphone,ipad   # frames those, captures and frames the Mac, then checks measure.json
+npm run screens                 # a local preview: captures everything in Chromium, frames into docs/app-store, checks
 npm run screens -- --reuse      # frames the captures already in design/app-store/captures
 npm run screens:check           # checks docs/app-store/measure.json again
 ```
 
-The iPhone app workflow (`.github/workflows/ios-app.yml`, job "App Store screenshots") does the same on every run
-and publishes the frames as the `app-store-screenshots` artifact, for review only: nothing is sent to App Store Connect.
+The App Store screenshots workflow (`.github/workflows/app-store-screens.yml`) does all of it: it builds the app for
+the iOS Simulator on macOS (no signing), captures the iPhone and iPad there, frames everything on Linux and publishes
+the frames as the `app-store-screenshots` artifact, for review only: nothing is sent to App Store Connect.
 
 The fonts are in `fonts/`: Fraunces and Inter, both under the SIL Open Font License, with their licence files.

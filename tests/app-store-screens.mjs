@@ -6,16 +6,19 @@
 //     it: its native side stood in for as in tests/e2e.cjs (the iPhone and iPad app, the Mac app), the Terms already
 //     agreed, Two Degrees on the iPhone and iPad (seen by its link, twodegrees://), Meridian and Two Degrees on the
 //     Mac, and GitHub's releases API answered here with each app's notes. Nothing goes to the network.
-//     These are Chromium captures of the web app, not the native app in a simulator, so iOS's status bar is drawn
-//     here: 9:41, full signal, Wi-Fi and a full battery, in the top safe area where iOS puts it.
 //     -> design/app-store/captures/<device>-<id>.png (not kept in git)
+//     The store's iPhone and iPad frames don't use these: they use the real app in the iOS Simulator, with iOS's own
+//     status bar (9:41, full battery), captured by tests/app-store-simulator.sh into the same folder. --native=iphone,ipad
+//     frames those instead of capturing here. Captured here (a local preview), the iPhone and iPad have no status bar:
+//     nothing is drawn that iOS didn't draw.
 //  2. Frame: design/app-store/store-frames.js with design/app-store/apps/cowdrey-one.json (the words), then
 //     design/app-store/check-measure.js checks every frame's type and positions against the standard.
 //     -> docs/app-store/<device>-<n>-<id>.png (opaque RGB, as App Store Connect wants them) and measure.json
 //
 // Run (after npm ci and npx playwright install chromium):
-//      npm run screens [-- --only=iphone,ipad,mac] [--reuse] [--captures=dir] [--out=dir]
+//      npm run screens [-- --only=iphone,ipad,mac] [--native=iphone,ipad] [--reuse] [--captures=dir] [--out=dir]
 //   --reuse frames the captures already in the captures folder without capturing again.
+//   --native frames those devices' Simulator captures (already in the captures folder, at the store's own size).
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
@@ -30,6 +33,10 @@ const FRAMES = path.join(root, 'design/app-store');
 const CONFIG = path.join(FRAMES, 'apps/cowdrey-one.json');
 const ARG = Object.fromEntries(process.argv.slice(2).map((a) => { const [k, v] = a.replace(/^--/, '').split('='); return [k, v ?? true]; }));
 const ONLY = ARG.only ? String(ARG.only).split(',') : ['iphone', 'ipad', 'mac'];
+const NATIVE = ARG.native ? String(ARG.native).split(',') : [];
+// A Simulator screenshot is the device's whole screen in pixels: iPhone 6.9" (iPhone 16/17 Pro Max) and iPad 13".
+const NATIVE_SIZE = { iphone: [1320, 2868], ipad: [2064, 2752] };
+const pngSize = (f) => { const b = fs.readFileSync(f); return [b.readUInt32BE(16), b.readUInt32BE(20)]; };
 const CAPS = path.resolve(root, String(ARG.captures || path.join(FRAMES, 'captures')));
 const OUT = path.resolve(root, String(ARG.out || path.join(root, 'docs/app-store')));
 
@@ -54,7 +61,7 @@ const INSTALLED = {
   ipad: { twodegrees: true },
   mac: { meridian: { version: '2.1.4' }, 'two-degrees': { version: '2.3.5', appStore: true } },
 };
-// A Tuesday morning at 9:41, for the date on Discover, "Checked 9:41 AM" and the status bar.
+// A Tuesday morning at 9:41, for the date on Discover and "Checked 9:41 AM", as in the Simulator captures.
 const NOW = '2026-11-24T09:41:00-05:00';
 const ZONE = 'America/New_York';
 
@@ -162,33 +169,6 @@ async function app(kind, h = DEVICES[kind].h) {
 const tap = (p, sel) => p.evaluate((s) => document.querySelector(s).click(), sel);
 const wide = (p) => p.evaluate(() => innerWidth >= 900);
 const tab = async (p, t) => tap(p, (await wide(p)) ? `.side-item[data-tab="${t}"]` : `.tab[data-tab="${t}"]`);
-/* ---------------- iOS's status bar ---------------- */
-// What iOS draws over the top safe area, in white for dark mode: 9:41 on the left; signal, Wi-Fi and a full battery on
-// the right (iPadOS: the time and date on the left). Drawn in points, so it is the same on every capture.
-function statusBar(kind, inter) {
-  const bar = (x) => `<svg width="${x.w}" height="${x.h}" viewBox="0 0 ${x.w} ${x.h}" style="display:block">${x.body}</svg>`;
-  const signal = bar({ w: 18, h: 12, body: [0, 1, 2, 3].map((i) => `<rect x="${i * 5}" y="${9 - i * 3}" width="3" height="${3 + i * 3}" rx="1" fill="#fff"/>`).join('') });
-  const wifi = bar({ w: 17, h: 12, body: `<path d="M8.5 2.2c2.6 0 5 1 6.8 2.7l1.2-1.3A11.4 11.4 0 0 0 8.5.4 11.4 11.4 0 0 0 .5 3.6l1.2 1.3A9.6 9.6 0 0 1 8.5 2.2Zm0 3.6c1.6 0 3.1.6 4.3 1.7l1.2-1.3a8 8 0 0 0-11 0l1.2 1.3c1.2-1.1 2.7-1.7 4.3-1.7Zm0 3.6c.7 0 1.3.3 1.8.7L8.5 12 6.7 10.1c.5-.4 1.1-.7 1.8-.7Z" fill="#fff"/>` });
-  const battery = bar({ w: 27, h: 13, body: `<rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="#fff" stroke-opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2.5" fill="#fff"/><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2Z" fill="#fff" fill-opacity=".45"/>` });
-  const phone = kind === 'iphone';
-  return { phone, inter, html: phone
-    ? `<div style="position:absolute;left:0;width:150px;top:0;height:59px;display:flex;align-items:center;justify-content:center;padding-left:14px;font:600 17px/1 'SB Inter';letter-spacing:-.01em">9:41</div>
-       <div style="position:absolute;right:0;width:150px;top:0;height:59px;display:flex;align-items:center;justify-content:center;gap:6px;padding-right:12px">${signal}${wifi}${battery}</div>`
-    : `<div style="position:absolute;left:22px;top:0;height:24px;display:flex;align-items:center;font:600 13px/1 'SB Inter'">9:41&nbsp;&nbsp;Tue Nov 24</div>
-       <div style="position:absolute;right:20px;top:0;height:24px;display:flex;align-items:center;gap:6px">${wifi}${battery}</div>` };
-}
-const drawStatusBar = (p, kind) => p.evaluate(({ html, inter }) => {
-  const f = new FontFace('SB Inter', `url(data:font/ttf;base64,${inter})`, { weight: '600' });
-  document.fonts.add(f);
-  const d = document.createElement('div');
-  d.setAttribute('aria-hidden', 'true');
-  d.style.cssText = 'position:fixed;inset:0 0 auto 0;height:0;z-index:2147483647;pointer-events:none;color:#fff;-webkit-font-smoothing:antialiased';
-  d.innerHTML = html;
-  document.body.appendChild(d);
-  return f.load();
-}, statusBar(kind, INTER));
-const INTER = fs.readFileSync(path.join(FRAMES, 'fonts/Inter-SemiBold.ttf')).toString('base64');
-
 /* ---------------- the screens ---------------- */
 // One idea each, in the App Store order of apps/cowdrey-one.json (the words are there). Every screen is one the app
 // shows as it is, from its top: Discover, an App Store app's page (Bearings), the Library, Meridian's page with its
@@ -214,7 +194,6 @@ async function capture(kind, id) {
     return i.complete || !r.height || r.bottom < 0 || r.right < 0 || r.top > innerHeight || r.left > innerWidth;
   }), null, { timeout: 10000 });
   if (kind === 'mac') await p.mouse.move(d.w - 4, d.h - 4);
-  else await drawStatusBar(p, kind);
   await p.waitForTimeout(300);
   const png = await p.screenshot({ clip: { x: 0, y: 0, width: d.w, height: d.h } });
   const ok = await p.evaluate(() => ({ native: window.CowdreyOne.native, dark: document.documentElement.dataset.theme }));
@@ -237,6 +216,7 @@ async function capture(kind, id) {
     fs.mkdirSync(CAPS, { recursive: true });
     try {
       for (const kind of ONLY) for (const f of cfg[kind] || []) {
+        if (NATIVE.includes(kind)) continue;
         const id = path.basename(f.capture, '.png').replace(kind + '-', '');
         fs.writeFileSync(path.join(CAPS, f.capture), await capture(kind, id));
         console.log('captured ' + path.relative(root, path.join(CAPS, f.capture)));
@@ -245,6 +225,12 @@ async function capture(kind, id) {
       for (const b of Object.values(devices)) await b.close();
       server.close();
     }
+  }
+  for (const kind of ONLY.filter((k) => NATIVE.includes(k))) for (const f of cfg[kind] || []) {
+    const file = path.join(CAPS, f.capture);
+    if (!fs.existsSync(file)) throw new Error(`${f.capture}: no Simulator capture in ${path.relative(root, CAPS)} (tests/app-store-simulator.sh)`);
+    if (pngSize(file).join() !== NATIVE_SIZE[kind].join()) throw new Error(`${f.capture}: ${pngSize(file).join(' x ')}, not the ${kind}'s ${NATIVE_SIZE[kind].join(' x ')}`);
+    console.log('simulator ' + path.relative(root, file));
   }
   // Frame them on the standard, then check what was drawn against it.
   fs.mkdirSync(OUT, { recursive: true });

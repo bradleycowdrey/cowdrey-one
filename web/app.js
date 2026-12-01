@@ -4,6 +4,20 @@
 (() => {
   'use strict';
   const VERSION = '1.0.0';
+  // App Store captures only: the screenshots workflow launches the iPhone and iPad app in the iOS Simulator with
+  // COWDREY_STORE_SCREEN set (desktop/src-tauri/src/lib.rs), which sets this to the screen it photographs. The app's
+  // clock then reads 9:41 today, the time the Simulator's status bar shows, so the app never contradicts it.
+  // A person's app never has it, so none of this runs for them.
+  const STORE_SCREEN = /^(discover|app|library|get|share)$/.test(window.COWDREY_STORE_SCREEN || '') ? window.COWDREY_STORE_SCREEN : null;
+  if (STORE_SCREEN) {
+    const RealDate = Date, at = new RealDate();
+    at.setHours(9, 41, 0, 0);
+    const fixed = at.getTime();
+    window.Date = class extends RealDate {
+      constructor(...a) { if (a.length) super(...a); else super(fixed); }
+      static now() { return fixed; }
+    };
+  }
   const C = window.CATALOG;
   const APPS = C.apps;
   const byId = Object.fromEntries(APPS.map((a) => [a.id, a]));
@@ -986,6 +1000,20 @@
   }
 
   const params = new URLSearchParams(location.search);
+  // App Store captures (see STORE_SCREEN): the Terms count as agreed, and the app opens the screen being photographed,
+  // as a person gets there: Discover with its carousel on Bearings' card (a whole featured card for an App Store app),
+  // Bearings' page, the Library, Meridian's page with its Get button, and Share.
+  if (STORE_SCREEN) {
+    store.set('terms', { v: C.termsVersion, at: Date.now() });
+    const go = {
+      discover: () => { const car = $('.carousel'); car.scrollLeft = 4 * (car.firstElementChild.offsetWidth + 14); },
+      app: () => openApp('bearings'),
+      library: () => showTab('library'),
+      get: () => openApp('meridian'),
+      share: () => showTab('share'),
+    };
+    setTimeout(go[STORE_SCREEN], 300);
+  }
   const terms = store.get('terms', null);
   if (!terms || terms.v !== C.termsVersion) openSheet(welcomePage(), { kind: 'welcome', short: true, locked: true });
   else if (params.get('app') && byId[params.get('app')]) openApp(params.get('app'));
