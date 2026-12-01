@@ -193,6 +193,19 @@ async function open(ctx, url, errors, name) {
   }
 
   // ---------- Mac ----------
+  console.log('After the terms change');
+  {
+    // Someone who agreed to an earlier version of the terms (catalog termsVersion) is asked once more, then not again.
+    const { ctx } = await context(browser, base, { ...devices['iPhone 15 Pro'] }, current);
+    await ctx.addInitScript(() => { if (!localStorage.getItem('cowdrey-one.terms')) localStorage.setItem('cowdrey-one.terms', JSON.stringify({ v: '2026-11', at: 1 })); });
+    const p = await open(ctx, base, errors, 'terms-changed');
+    check(C.termsVersion !== '2026-11' && await p.isVisible('.sheet [data-act="agree"]'), 'someone who agreed to the earlier terms is asked to agree to the new ones');
+    await p.click('.sheet [data-act="agree"]'); await p.waitForTimeout(400);
+    await p.reload(); await p.waitForTimeout(600);
+    check(!(await p.isVisible('.sheet [data-act="agree"]')), '… once: not again after agreeing');
+    await ctx.close();
+  }
+
   console.log('Mac');
   {
     const { ctx } = await context(browser, base, { viewport: { width: 1440, height: 900 }, userAgent: UA.mac }, current);

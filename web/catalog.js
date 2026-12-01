@@ -30,7 +30,9 @@ window.CATALOG = {
   hubDownloads: { ios: 'https://testflight.apple.com/join/vsv37k36', android: 'https://github.com/bradleycowdrey/cowdrey-one/releases/latest/download/CowdreyOne.apk', mac: '',
     play: 'https://play.google.com/store/apps/details?id=com.bradcowdrey.cowdreyone', appstore: '' },
   termsUrl: 'https://bradcowdrey.com/legal',
-  termsVersion: '2026-11',
+  // The terms' month (bradcowdrey.com/legal, "Last updated"). Change it when the terms change: every version of
+  // Cowdrey One then asks once to agree to them again, the web version as soon as it is live.
+  termsVersion: '2026-12',
   developer: { name: 'Bradley Cowdrey', url: 'https://bradcowdrey.com', github: 'https://github.com/bradleycowdrey' },
 
   apps: [
