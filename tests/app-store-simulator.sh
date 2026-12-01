@@ -67,12 +67,21 @@ shoot() {   # shoot <iphone|ipad> <device type identifier>
       --cellularMode active --cellularBars 4 --operatorName '' --batteryState discharging --batteryLevel 100 \
       || xcrun simctl status_bar "$udid" override --time 9:41 --dataNetwork wifi --wifiMode active --wifiBars 3 \
       --cellularMode active --cellularBars 4 --operatorName '' --batteryState discharging --batteryLevel 100
-    SIMCTL_CHILD_COWDREY_STORE_SCREEN=$s xcrun simctl launch "$udid" "$BUNDLE" >/dev/null
-    sleep 9
-    xcrun simctl io "$udid" screenshot --type=png "$OUT/$kind-$s.png"
-    echo "captured $OUT/$kind-$s.png"
-    xcrun simctl terminate "$udid" "$BUNDLE" || true
-    sleep 1
+    # A screen WebKit hasn't painted yet is black but for the status bar, and compresses to almost nothing: then
+    # the app is started again and given longer.
+    local try size
+    for try in 1 2 3; do
+      SIMCTL_CHILD_COWDREY_STORE_SCREEN=$s xcrun simctl launch "$udid" "$BUNDLE" >/dev/null
+      sleep $((9 * try))
+      xcrun simctl io "$udid" screenshot --type=png "$OUT/$kind-$s.png"
+      xcrun simctl terminate "$udid" "$BUNDLE" || true
+      sleep 1
+      size=$(stat -f %z "$OUT/$kind-$s.png")
+      [ "$size" -gt 250000 ] && break
+      echo "$kind $s: the screen was still blank ($size bytes); again"
+    done
+    [ "$size" -gt 250000 ] || { echo "$kind $s: the app never drew the screen"; exit 1; }
+    echo "captured $OUT/$kind-$s.png ($size bytes)"
   done
   xcrun simctl shutdown "$udid" || true
   xcrun simctl delete "$udid" || true
