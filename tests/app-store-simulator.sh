@@ -76,8 +76,8 @@ shoot() {   # shoot <iphone|ipad> <device type identifier>
 }
 
 PHONE=$(newest '^iPhone [0-9]+ Pro Max$')
-PAD=$(newest '^iPad Pro 13-inch \\(M[0-9]+\\)')
+PAD=$(newest '^iPad Pro 13-inch [(]M[0-9]+[)]')
 [ -n "$PHONE" ] || { echo "No iPhone Pro Max Simulator for this runtime"; exit 1; }
-[ -n "$PAD" ] || { echo "No 13-inch iPad Pro Simulator for this runtime"; exit 1; }
+[ -n "$PAD" ] || { echo "No 13-inch iPad Pro Simulator for this runtime. It has:"; jq -r '.supportedDeviceTypes[].name' <<<"$RUNTIME"; exit 1; }
 shoot iphone "$PHONE"
 shoot ipad "$PAD"
