@@ -125,9 +125,9 @@ async function open(ctx, url, errors, name) {
     check(!(await p.$('#setup-slot .ring')), 'no count of apps on this iPhone, which a browser can’t know');
     check(await p.isVisible('.toast'), 'a note says where the App Store opened');
     const withShots = C.apps.filter((a) => a.shots);
-    check((await p.$$('.feature .feature-shot')).length === withShots.length, `each App Store app’s card shows its first App Store screenshot (${withShots.length})`);
+    check(withShots.length === C.apps.length && (await p.$$('.feature .feature-shot')).length === withShots.length, `every app’s card shows its first App Store screenshot (${withShots.length})`);
     check((await p.getAttribute('.feature[data-id="bearings"] .feature-shot', 'src')) === 'apps/shots/bearings-1.webp', '… Bearings’ card shows Bearings’ first one');
-    check(!(await p.$('.feature[data-id="golden-hour"] .feature-shot')) && !!(await p.$('.feature[data-id="golden-hour"] .art')), 'an app not on the App Store keeps its drawn card');
+    check((await p.getAttribute('.feature[data-id="golden-hour"] .feature-shot', 'src')) === 'apps/shots/golden-hour-1.webp' && !(await p.$('.feature .art')), '… Golden Hour’s too, and no card is a drawn one');
     await p.click('#all-apps [data-id="bearings"] .main'); await p.waitForTimeout(1500);
     check((await p.$$('.sheet .hero .shots img')).length === C.apps.find((a) => a.id === 'bearings').shots, 'its page shows every App Store screenshot, in a row, as the App Store does');
     const notes = await p.textContent('.sheet #notes');
@@ -221,7 +221,7 @@ async function open(ctx, url, errors, name) {
     await p.click('#view-library [data-act="check"]'); await p.waitForTimeout(800);
     check(/Every app is up to date\.|update/.test(await p.textContent('.toast')), '… which still says what it found');
     await p.click('.tab[data-tab="discover"]'); await p.waitForTimeout(300);
-    check(/Preview/.test(await p.textContent('#all-apps [data-id="golden-hour"] .status-tag')) && /Preview/.test(await p.textContent('.feature[data-id="golden-hour"] .eyebrow')), '… and Golden Hour’s “Preview” label');
+    check(/Preview/.test(await p.textContent('#all-apps [data-id="golden-hour"] .status-tag')), '… and Golden Hour’s “Preview” label, in the list of apps (its card is its App Store picture)');
     await ctx.close();
   }
   // Release notes with a line about a beta: the web keeps it, the web behind an App Store version's link leaves it out.

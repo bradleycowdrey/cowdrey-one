@@ -478,8 +478,8 @@
   // An app's App Store screenshots (catalog shots), in the App Store's order.
   const shotUrl = (a, n) => `apps/shots/${a.id}-${n}.webp`;
   function featureCard(a, i) {
-    // On the App Store: its first App Store screenshot, caption and all, as the App Store shows it. Otherwise the
-    // app's headline and a drawn glimpse of it.
+    // Its first App Store screenshot, caption and all, as the App Store shows it. An app without any (no catalog
+    // shots) shows its headline and a drawn glimpse of it.
     const face = a.shots
       ? `<img class="feature-shot" src="${shotUrl(a, 1)}" alt="" ${i ? 'loading="lazy" ' : ''}decoding="async">`
       : `<div class="feature-top"><p class="eyebrow">${esc(statusOf(a) || a.category)}</p><h3>${esc(a.headline)}</h3></div>

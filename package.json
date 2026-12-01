@@ -7,7 +7,8 @@
   "scripts": {
     "test": "node tests/e2e.cjs",
     "screens": "node tests/app-store-screens.mjs",
-    "start": "python3 -m http.server 8080 --directory web"
+    "start": "python3 -m http.server 8080 --directory web",
+    "shots": "python3 tests/sync-app-shots.py"
   },
   "devDependencies": {
     "playwright": "1.63.0"

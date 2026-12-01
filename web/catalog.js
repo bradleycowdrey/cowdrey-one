@@ -205,6 +205,7 @@ window.CATALOG = {
       page: 'https://bradleycowdrey.github.io/golden-hour/',
       changelog: 'https://github.com/bradleycowdrey/golden-hour#readme',
       sky: ['#2B2552', '#C2705A'],
+      shots: 6,
       about: 'Rates every coming sunset from 0.0 to 5.0 stars for the places you care about, says which evenings to go and which to skip, and plans the good ones: where to watch from, when to leave and what to bring.',
       features: [
         'A star rating for each evening, led by the colour in the clouds',

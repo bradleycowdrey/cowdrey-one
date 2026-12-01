@@ -21,8 +21,8 @@ Two Degrees, Meridian, Cowdrey.MD, Cowdrey.PDF and Golden Hour), each in its own
 
 ## What it does
 
-- **Discover:** each app on a card of its own with a Get button. An app on the App Store shows its first App Store
-  screenshot, as the App Store does; Golden Hour, on the web, shows a drawn sunset.
+- **Discover:** each app on a card of its own with a Get button. Every app's card shows its first App Store
+  screenshot, as the App Store does (an app without any would show a drawn glimpse instead).
 - **The right download, automatically.** Cowdrey One sees whether it’s on an iPhone or iPad, an Android phone, a
   Mac or another computer, and every Get button goes to the right place: the App Store, TestFlight, the Mac App
   Store, a signed `.dmg`, an APK, or the web app when there isn’t a version for that device. Settings can show the
@@ -75,7 +75,8 @@ One web app in `web/`, with no build step and no dependencies at run time:
 | `web/index.html`, `app.css`, `app.js` | The interface: Discover, Library, Share, app pages, Get Every App. |
 | `web/manifest.webmanifest`, `sw.js` | Install to the Home Screen, Dock or desktop, and open offline. |
 | `web/apps/*.png` | Each app’s icon, cropped from its repository. |
-| `web/apps/shots/*.webp` | Each App Store app’s iPhone App Store screenshots, 600 px wide, from its repository: Cowdrey.PDF and Cowdrey.MD `docs/app-store`, Two Degrees `appstore/screenshots`, and Meridian and Bearings the `ci-appstore` branch their App Store workflow writes. |
+| `web/apps/shots/*.webp` | Each app’s iPhone App Store screenshots, 600 px wide, copied from its repository: Cowdrey.PDF, Cowdrey.MD and Golden Hour `docs/app-store`, Two Degrees `appstore/screenshots`, and Meridian and Bearings the `ci-appstore` branch their App Store workflow writes. |
+| `tests/sync-app-shots.py` | Refreshes those copies from each app’s repository (`npm run shots`), so Cowdrey One shows each app’s current pictures. Run it when an app remakes its App Store pictures, then `npm run screens` and `npm test`. |
 | `web/fonts/fraunces.woff2`, `web/vendor/qrcode.js` | Fraunces (SIL Open Font License) and qrcode-generator (MIT). |
 | `desktop/` | The **Tauri 2** shell that wraps `web/` as the Mac, iPhone, iPad and Android app, as for Cowdrey.MD and Cowdrey.PDF. |
 | `desktop/src-tauri/src/mac.rs`, `src/mac/install.rs` | The Mac side: finds installed apps and versions and opens them; `install.rs` installs a `.dmg` with one click (not in the Mac App Store version). |
@@ -88,8 +89,9 @@ One web app in `web/`, with no build step and no dependencies at run time:
 ### Add an app
 
 Copy an entry in `web/catalog.js`, change it, and add its icon as `web/apps/<id>.png` (256 × 256, square, no
-rounded corners: Cowdrey One rounds them). For an app on the App Store, add its iPhone App Store screenshots as
-`web/apps/shots/<id>-1.webp`, `-2.webp` and so on (600 px wide) and set `shots` to how many there are. Each platform lists its ways to get the app, best first
+rounded corners: Cowdrey One rounds them). For its iPhone App Store screenshots, add where they are to
+`tests/sync-app-shots.py`, run `npm run shots` (it writes `web/apps/shots/<id>-1.webp`, `-2.webp` and so on, 600 px
+wide) and set `shots` to how many there are. Each platform lists its ways to get the app, best first
 (`appstore`, `testflight`, `macappstore`, `dmg`, `apk`, `web`). `npm test` checks every entry.
 
 ### Run it
