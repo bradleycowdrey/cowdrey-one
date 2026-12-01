@@ -71,10 +71,12 @@ const png = await compose(browser, 'mac', { head: 'Every temperature in °F and 
   device: 'macbook', png: screen, file: 'mac-1.png' }, THEMES.twodegrees, fonts);
 ```
 
-- `desktop(browser, { theme, app, windows, extras?, menuExtra?, dock?, fonts? })` returns a 3024 × 1964 RGB
+- `desktop(browser, { theme, app, menus?, windows, extras?, menuExtra?, dock?, fonts? })` returns a 3024 × 1964 RGB
   PNG: a 1512 × 982 pt screen at 2× with the app's wallpaper (`theme.desk`), a 32 pt macOS menu bar
   (Apple menu, the app's name in bold, File Edit View Window Help; the app's extra, Wi-Fi, a full battery, Control
   Center, the clock) and the windows. Everything is in points.
+- `menus: ['File', 'Edit', …]`: the app's own menu titles after its name, when its real menu bar has others (e.g.
+  Cowdrey.MD's File Edit View Insert Format Tools Window Help). Left out, the bar shows File Edit View Window Help.
 - `windows: [{ png, x?, y?, w, h, title?, chrome?, lights? }]`: the window's outer box. `chrome: 'window'` (default)
   adds a 28 pt dark title bar with the traffic lights and `title` (default: `app`) and puts `png` under it; `'none'`
   shows `png` as the whole window, for an app that draws its own title bar (`lights: true` adds the traffic lights).
