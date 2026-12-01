@@ -21,8 +21,9 @@ SCREENS=(discover app library get share)
 mkdir -p "$OUT"
 
 # 9:41 on today's date, in this Mac's time zone, which the Simulator shares; web/app.js reads the same 9:41.
-OFFSET=$(date +%z)
-NINE41="$(date +%Y-%m-%d)T09:41:00${OFFSET:0:3}:${OFFSET:3:2}"
+# simctl takes an ISO date in UTC ("Z"), and shows it in the device's time zone.
+NINE41=$(date -u -r "$(date -j -f '%Y-%m-%d %H:%M:%S' "$(date +%Y-%m-%d) 09:41:00" +%s)" +%Y-%m-%dT%H:%M:%SZ)
+echo "Status bar time: $NINE41 (9:41 here)"
 
 RUNTIMES=$(xcrun simctl list runtimes -j)
 RUNTIME=$(jq -r '[.runtimes[] | select(.platform == "iOS" and .isAvailable)] | sort_by(.version | split(".") | map(tonumber)) | last' <<<"$RUNTIMES")
@@ -63,6 +64,8 @@ shoot() {   # shoot <iphone|ipad> <device type identifier>
   for s in "${SCREENS[@]}"; do
     # Set before every picture: iOS can drop the override when an app starts.
     xcrun simctl status_bar "$udid" override --time "$NINE41" --dataNetwork wifi --wifiMode active --wifiBars 3 \
+      --cellularMode active --cellularBars 4 --operatorName '' --batteryState discharging --batteryLevel 100 \
+      || xcrun simctl status_bar "$udid" override --time 9:41 --dataNetwork wifi --wifiMode active --wifiBars 3 \
       --cellularMode active --cellularBars 4 --operatorName '' --batteryState discharging --batteryLevel 100
     SIMCTL_CHILD_COWDREY_STORE_SCREEN=$s xcrun simctl launch "$udid" "$BUNDLE" >/dev/null
     sleep 9
