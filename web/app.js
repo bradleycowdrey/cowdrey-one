@@ -12,7 +12,7 @@
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const icon = (id, cls = '') => `<svg class="${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
   const appIcon = (a, size) => `<span class="icon"${size ? ` style="width:${size}px;height:${size}px"` : ''}><img src="apps/${a.id}.png" alt="" loading="lazy" decoding="async"></span>`;
-  const sky = (a) => `--sky1:${a.sky[0]};--sky2:${a.sky[1]}`;
+  const sky = (a) => `--sky1:${a.sky[0]};--sky2:${a.sky[1]}` + (a.foot ? `;--foot:${a.foot}` : '');
   let uid = 0;
 
   /* ---------- Storage: per browser, never sent anywhere ---------- */

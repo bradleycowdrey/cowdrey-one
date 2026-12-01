@@ -2,6 +2,8 @@
    - version: the latest release when this file was last edited. The app also checks GitHub releases
      (repo) for anything newer, so this only needs bumping for apps without GitHub releases.
    - sky: the gradient behind the app's card and page, from its icon (top, bottom).
+   - foot: optional. The colour the foot of the app's card fades into, behind its name and Get button; left out, it
+     is the bottom of its sky. Give the darker one when the sky ends light (Golden Hour's ends in a sunset).
    - shots: how many of the app's App Store screenshots are in apps/shots (<id>-1.webp, <id>-2.webp, …), in the
      App Store's order: its card in Discover shows the first, and its page shows them all, as the App Store does.
      Leave it out for an app that isn't on the App Store: its card and page show the drawn glimpse instead.
@@ -205,6 +207,7 @@ window.CATALOG = {
       page: 'https://bradleycowdrey.github.io/golden-hour/',
       changelog: 'https://github.com/bradleycowdrey/golden-hour#readme',
       sky: ['#2B2552', '#C2705A'],
+      foot: '#2B2552',
       shots: 6,
       about: 'Rates every coming sunset from 0.0 to 5.0 stars for the places you care about, says which evenings to go and which to skip, and plans the good ones: where to watch from, when to leave and what to bring.',
       features: [

@@ -82,6 +82,27 @@ async function context(browser, base, opts, releases) {
   });
   return { ctx, seen };
 }
+// How bright is what's behind the words of an app's card bar in Discover: the median relative luminance (WCAG) of the
+// bar's text area, as drawn over the card's picture. White words need 0.18 or less to read at 4.5:1.
+async function barLuma(ctx, p, id) {
+  await p.evaluate((i) => document.querySelector(`.feature[data-id="${i}"]`).scrollIntoView({ inline: 'center', block: 'nearest' }), id);
+  await p.waitForFunction((i) => { const im = document.querySelector(`.feature[data-id="${i}"] img.feature-shot`); return !im || (im.complete && im.naturalWidth > 0); }, id);
+  await p.waitForTimeout(450);
+  const png = await (await p.$(`.feature[data-id="${id}"] .feature-bar .meta`)).screenshot();
+  const q = await ctx.newPage();
+  const luma = await q.evaluate(async (b64) => {
+    const im = new Image(); im.src = 'data:image/png;base64,' + b64; await im.decode();
+    const c = document.createElement('canvas'); c.width = im.width; c.height = im.height;
+    const g = c.getContext('2d'); g.drawImage(im, 0, 0);
+    const d = g.getImageData(0, 0, c.width, c.height).data, all = [];
+    const lin = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
+    for (let i = 0; i < d.length; i += 4) all.push(0.2126 * lin(d[i]) + 0.7152 * lin(d[i + 1]) + 0.0722 * lin(d[i + 2]));
+    all.sort((x, y) => x - y);
+    return all[all.length >> 1];
+  }, png.toString('base64'));
+  await q.close();
+  return luma;
+}
 async function open(ctx, url, errors, name) {
   const p = await ctx.newPage();
   p.on('pageerror', (e) => errors.push(`${name}: ${e.message}`));
@@ -128,6 +149,13 @@ async function open(ctx, url, errors, name) {
     check(withShots.length === C.apps.length && (await p.$$('.feature .feature-shot')).length === withShots.length, `every app’s card shows its first App Store screenshot (${withShots.length})`);
     check((await p.getAttribute('.feature[data-id="bearings"] .feature-shot', 'src')) === 'apps/shots/bearings-1.webp', '… Bearings’ card shows Bearings’ first one');
     check((await p.getAttribute('.feature[data-id="golden-hour"] .feature-shot', 'src')) === 'apps/shots/golden-hour-1.webp' && !(await p.$('.feature .art')), '… Golden Hour’s too, and no card is a drawn one');
+    // Each card's bar (its name, what it does, Get) reads over its picture, whatever the picture shows there: a white
+    // page (Cowdrey.PDF) as well as a night sky. Its foot fades into the app's own dark colour.
+    for (const a of withShots) {
+      const luma = await barLuma(ctx, p, a.id);
+      check(luma <= 0.18, `${a.name}: the white words on its card’s bar read over its picture (${(1.05 / (luma + 0.05)).toFixed(1)}:1, 4.5 or more)`);
+    }
+    await p.evaluate(() => document.querySelector('.feature').scrollIntoView({ inline: 'start', block: 'nearest' })); await p.waitForTimeout(300);
     await p.click('#all-apps [data-id="bearings"] .main'); await p.waitForTimeout(1500);
     check((await p.$$('.sheet .hero .shots img')).length === C.apps.find((a) => a.id === 'bearings').shots, 'its page shows every App Store screenshot, in a row, as the App Store does');
     const notes = await p.textContent('.sheet #notes');

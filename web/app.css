@@ -111,10 +111,16 @@ main { padding: calc(var(--safe-t) + 12px) 0 calc(var(--safe-b) + 112px); margin
 .feature-top .eyebrow { color: rgba(255, 255, 255, .78); }
 .feature-top h3 { margin: 4px 0 0; font: 520 31px/1.08 var(--serif); letter-spacing: -.01em; max-width: 17ch; text-wrap: balance; }
 .feature .art { position: absolute; inset: 104px 0 96px; display: grid; place-items: center; pointer-events: none; }
-/* An App Store app's card: its first App Store screenshot fills the card from the top (caption, then the phone), with
-   a soft shade at the foot so the bar reads over it. */
+/* An app's card with its picture: its first App Store screenshot fills the card from the top (caption, then the
+   phone). At the foot the picture blurs and fades into the app's own dark colour (--foot: catalog foot, or the bottom
+   of its sky, deepened), so the bar's white words read over any screen, a white page as well as a night sky. */
 .feature-shot { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; pointer-events: none; }
-.feature.has-shot::before { background: linear-gradient(180deg, transparent 55%, rgba(0, 0, 0, .32)); }
+.feature.has-shot { --foot-c: rgb(22, 20, 18); }
+@supports (color: color-mix(in srgb, red, blue)) { .feature.has-shot { --foot-c: color-mix(in srgb, var(--foot, var(--sky2)) 70%, #000); } }
+.feature.has-shot::before { background: linear-gradient(0deg, var(--foot-c) 0, var(--foot-c) 88px, transparent 164px); }
+.feature.has-shot::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 168px; z-index: -1; pointer-events: none;
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 58%); mask-image: linear-gradient(180deg, transparent, #000 58%); }
 .feature-bar { position: absolute; left: 10px; right: 10px; bottom: 10px; display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 10px;
   border-radius: 18px; background: rgba(255, 255, 255, .16); -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%);
   box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .28); }
@@ -122,6 +128,12 @@ main { padding: calc(var(--safe-t) + 12px) 0 calc(var(--safe-b) + 112px); margin
 .feature-bar .meta { flex: 1; min-width: 0; }
 .feature-bar b { display: block; font-size: 17px; font-weight: 600; }
 .feature-bar small { display: block; font-size: 13px; color: rgba(255, 255, 255, .78); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* The bar itself is the foot's colour, a little lighter, with that colour around and softly above it: so whatever its
+   height (its words wrap to three lines on narrow cards), no part of it lies over the picture. */
+.feature.has-shot .feature-bar { background: linear-gradient(rgba(255, 255, 255, .13), rgba(255, 255, 255, .13)), var(--foot-c);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .24), 0 0 0 10px var(--foot-c), 0 -20px 28px 8px var(--foot-c); }
+.feature.has-shot .feature-bar small { color: rgba(255, 255, 255, .86); }
 .dots { display: flex; justify-content: center; gap: 8px; margin: 12px 0 0; }
 .dots button { width: 7px; height: 7px; border-radius: 50%; background: var(--ink); opacity: .2; transition: opacity .2s, width .2s; }
 .dots button[aria-current="true"] { opacity: .85; }
