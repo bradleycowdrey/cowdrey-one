@@ -5,8 +5,9 @@
 The first version: every app by Bradley Cowdrey in one place. Free and open source under the MIT License, like
 every app it lists.
 
-- **Discover:** Bearings, Two Degrees, Meridian, Cowdrey.MD, Cowdrey.PDF and Golden Hour, each on its own sky
+- **Discover:** Bearings, Two Above, Meridian, Cowdrey.MD, Cowdrey.PDF and Golden Hour, each on its own sky
   with a glimpse of the app, and every app in one list.
+- **Two Above** is the new name of Two Degrees, the weather app: the same app, with its current pictures.
 - **The right download for this device:** App Store, TestFlight, Mac App Store, `.dmg`, APK, or the web app.
 - **Get Every App,** with a ring that counts what’s on this device, and one button for the rest:
   Install All in the Mac and Android apps, Get All (App Store pages in turn) in the iPhone app, and
@@ -20,7 +21,7 @@ every app it lists.
 - **App pages stay put:** a page can no longer slide sideways on a phone, and What’s New shows the words about the
   app without download tables, links and checksums.
 - **Only what’s really installed:** an app shows as installed (with Open) only when Cowdrey One sees it on the
-  device, never because Get was tapped. The iPhone app sees apps with their own link, such as Two Degrees.
+  device, never because Get was tapped. The iPhone app sees apps with their own link, such as Two Above.
 - Light and dark, a floating tab bar on phones with Cowdrey One at the top, and a sidebar on the Mac.
 - **On Google Play:** a version of the Android app for Google Play, where each app comes from its own Google
   Play page and Google Play keeps it up to date. It still sees which apps are on the phone, with Open; it never

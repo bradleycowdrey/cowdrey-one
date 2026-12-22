@@ -9,7 +9,7 @@ Everything Google Play shows for Cowdrey One lives in this folder:
   the App Store pictures: Discover; an app's page (Meridian) with its screenshots in a row; Get Every App; the
   Library; Share. They are the app's own screens at a Pixel 7's width (412 dp), taken from the files the Play
   build bundles (`STORE=play node desktop/build.mjs`, then `desktop/dist`) with the native side stood in for as in
-  `tests/e2e.cjs`, Two Degrees and Bearings shown as installed from Google Play, and the apps' real GitHub releases.
+  `tests/e2e.cjs`, Two Above and Bearings shown as installed from Google Play, and the apps' real GitHub releases.
 
 ## The Google Play version
 

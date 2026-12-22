@@ -38,7 +38,7 @@ Fraunces at 560 / opsz 48 / −0.012em is exactly how Cowdrey One sets its title
 | Cowdrey.PDF | `pdf` | `tests/app-store-screens.mjs` |
 | Cowdrey.MD | `md` | `tests/app-store-screens.mjs` |
 | Meridian | `meridian` | `scripts/appstore-shots.mjs` |
-| Two Degrees | `twodegrees` | `scripts/app-store-screens.mjs` |
+| Two Above | `twodegrees` | `scripts/app-store-screens.mjs` |
 | Bearings | `bearings` | `scripts/store-frames.mjs` |
 | Golden Hour | `goldenhour` | `tests/app-store-screens.mjs` (iPhone only; the app is iPhone-only) |
 | Cowdrey One | `one` | `tests/app-store-screens.mjs` (`npm run screens`), using this master copy |
@@ -62,7 +62,7 @@ screen) with `desktop()`, then frame it with `device: 'macbook'`:
 ```js
 import { compose, desktop, THEMES } from './store-frame.mjs';
 const screen = await desktop(browser, {
-  theme: THEMES.twodegrees, app: 'Two Degrees', fonts,                 // no clock: every app shows MAC_CLOCK
+  theme: THEMES.twodegrees, app: 'Two Above', fonts,                 // no clock: every app shows MAC_CLOCK
   menuExtra: { text: '55° · 13°', icon: 'sun' },          // the app's menu-bar item, if it has one
   windows: [{ png: windowCapture, w: 800, h: 520, chrome: 'none', lights: true }],   // points; x, y left out = centred
   extras: [{ png: widgetPng, x: 60, y: 80, w: 344, h: 344 }],                      // widgets, under the windows

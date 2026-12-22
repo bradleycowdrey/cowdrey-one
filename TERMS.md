@@ -1,7 +1,7 @@
 # Terms of Use and Privacy
 
 **bradcowdrey.com and everything Bradley Cowdrey publishes: apps, AI skills, books, lessons and more**
-Last updated: November 10, 2026 · Applies to: bradcowdrey.com, Cowdrey.MD, Meridian, Two Degrees, AI skills, books, lessons, articles, and anything I publish in the future
+Last updated: November 10, 2026 · Applies to: bradcowdrey.com, Cowdrey.MD, Meridian, Two Above, AI skills, books, lessons, articles, and anything I publish in the future
 
 ---
 
@@ -16,10 +16,10 @@ This summary is for convenience only. The full terms below are what count.
 - **If your misuse, your content or your breach of these terms causes a claim against me, you cover it** (Section 13).
 - **I collect very little about you:** basic website statistics; your email address if you give it to download an app or join my list; and your name and email if a store like Gumroad shares them when you buy. No accounts, no ads, no tracking. I never sell your personal information. You can unsubscribe at any time.
 - **I can freely use feedback you send me.** Your personal information is different: I use it only as Sections 15 and 16 say.
-- **Two Degrees is not a safety tool.** Follow official weather warnings.
+- **Two Above is not a safety tool.** Follow official weather warnings.
 - **Meridian's times can be wrong.** Confirm meetings and travel.
 - **Cowdrey.MD documents saved in a browser or in the Mac, phone or tablet app can be erased.** Keep your own copies.
-- **Location is optional.** Meridian and Two Degrees use where you are only if you choose "Use My Location". It never reaches me.
+- **Location is optional.** Meridian and Two Above use where you are only if you choose "Use My Location". It never reaches me.
 - **When these terms change,** the apps ask you to agree again, no more than once a month (Section 18).
 - **Your local law may give you rights these terms can't remove.** Where it does, these terms apply as far as that law allows.
 - **Each app's disclosures are in one place:** what stays on your device, what leaves it and where it goes, and what each app asks permission for (Section 25).
@@ -32,14 +32,14 @@ This summary is for convenience only. The full terms below are what count.
 
 These terms cover the "Services":
 - the website **bradcowdrey.com** and every page on it;
-- the apps **Cowdrey.MD**, **Meridian** and **Two Degrees**, in every form: Mac, iPhone and Android apps, widgets, menu-bar items, and web versions;
+- the apps **Cowdrey.MD**, **Meridian** and **Two Above**, in every form: Mac, iPhone and Android apps, widgets, menu-bar items, and web versions;
 - **all content and products on or linked from bradcowdrey.com**, including:
   - AI skills, prompts, templates, workflows and checklists;
   - lessons, articles, guides and videos;
   - books such as the *AI Skills Bible*, and any courses, downloads, newsletters or other materials;
 - **every app, website, skill, book or other product I publish in the future**, unless it comes with its own terms.
 
-"The apps" means Cowdrey.MD, Meridian, Two Degrees and every app I publish later.
+"The apps" means Cowdrey.MD, Meridian, Two Above and every app I publish later.
 
 Notices for each app and for AI content are in Section 6, what each app does with your information is in Section 15, and a summary of every app's disclosures is in Section 25. Before I release a new app, I add it to those three sections, and to Sections 9, 22 and 26 if it uses new services, open-source software or data. Until an app has its own entries, everything else in these terms applies to it in full. Where an app's own notice and a general section differ, the app's notice governs for that app. Sections 19 to 26 cover your licence to use the apps, app stores (including terms Apple requires), pre-release versions, open-source software, export controls, security, each app's disclosures, and data credits.
 
@@ -87,7 +87,7 @@ You accept every risk of using the Services. That includes losing data or work, 
 
 **Meridian** shows times using your device's clock and time-zone data, which can be wrong or out of date, especially around daylight-saving changes. Always confirm meeting and travel times with the people involved and with official sources.
 
-**Two Degrees** shows weather from Open-Meteo, an independent service, and converts between °F and °C. Forecasts are often wrong. **Two Degrees is not a safety tool.** Never use it to make decisions that affect anyone's health, safety or property. For severe weather, follow official warnings from your national weather service (in the US, the National Weather Service at weather.gov) and local authorities. Two Degrees shows severe weather alerts for places in the United States, copied from the US National Weather Service. Alerts can be late, incomplete or missing, a notification can arrive late or not at all (your device decides when the app may check), and there are no alerts for places outside the United States: never rely on Two Degrees for them. The rain map, the next-two-hours rain forecast, air quality, pollen, normals and records come from the services in Section 9 and can be wrong, late or missing too. Widgets refresh on a schedule your device controls, and the app and widgets keep showing the last forecast they received when they can't reach Open-Meteo, so what you see can be hours old; the app marks it "Offline". With "Use My Location" on, the place shown is approximate and can be the wrong town, especially near borders or when your device's location is poor.
+**Two Above** shows weather from Open-Meteo, an independent service, and converts between °F and °C. Forecasts are often wrong. **Two Above is not a safety tool.** Never use it to make decisions that affect anyone's health, safety or property. For severe weather, follow official warnings from your national weather service (in the US, the National Weather Service at weather.gov) and local authorities. Two Above shows severe weather alerts for places in the United States, copied from the US National Weather Service. Alerts can be late, incomplete or missing, a notification can arrive late or not at all (your device decides when the app may check), and there are no alerts for places outside the United States: never rely on Two Above for them. The rain map, the next-two-hours rain forecast, air quality, pollen, normals and records come from the services in Section 9 and can be wrong, late or missing too. Widgets refresh on a schedule your device controls, and the app and widgets keep showing the last forecast they received when they can't reach Open-Meteo, so what you see can be hours old; the app marks it "Offline". With "Use My Location" on, the place shown is approximate and can be the wrong town, especially near borders or when your device's location is poor.
 
 **AI skills, lessons, books and other content** are for general information and education only. AI tools can produce output that is wrong, biased, outdated, unsafe or infringing, and the same skill can give different results each time. In particular:
 - **Check the output.** You are responsible for reviewing and fact-checking anything an AI tool produces before you use, publish or rely on it.
@@ -125,9 +125,9 @@ The Services rely on services and code I don't control. These include:
 - **Supabase**, which stores the email addresses people give on bradcowdrey.com;
 - **GitHub**, for downloads, updates, the terms check, and GitHub Pages, which serves the web versions of the apps;
 - **Open-Meteo**, for weather, air quality and pollen, past weather (for normals and records), and place search;
-- **the US National Weather Service**, for severe weather alerts in Two Degrees;
-- **RainViewer**, for the radar images on Two Degrees' rain map, shown on free map tiles from **OpenFreeMap** made from **OpenStreetMap** data;
-- **GeoNames**, whose list of world cities is built into Two Degrees for searching without the internet;
+- **the US National Weather Service**, for severe weather alerts in Two Above;
+- **RainViewer**, for the radar images on Two Above's rain map, shown on free map tiles from **OpenFreeMap** made from **OpenStreetMap** data;
+- **GeoNames**, whose list of world cities is built into Two Above for searching without the internet;
 - **jsDelivr**, for web code libraries;
 - **Google Fonts**, for fonts on the product pages and web versions;
 - **Apple**, for macOS, iOS and iPadOS, the App Store and TestFlight, notarization, widgets, the Files app and iCloud Drive, printing, and the location services that find and name where you are;
@@ -209,13 +209,13 @@ What each Service does:
   - If you choose "Use My Location", Meridian uses your device's location to name the city you're in. Your device's own location service turns it into a city name (Apple's on Mac and iPhone, your phone's on Android); Meridian keeps only that name, on your device. Turn it off any time in Settings → Show My Location.
   - When a city on your list has no built-in photo, Meridian downloads one once from Wikimedia (Wikipedia and Wikimedia Commons). The request contains only the city's name. Wikimedia receives your device's IP address, as with any web request, under its own [privacy policy](https://foundation.wikimedia.org/wiki/Policy:Privacy_policy). The photos stay on your device. Turn it off any time in Settings → Download City Photos. The built-in and downloaded photos are by their credited photographers, under their own free licences, listed in Settings → Photo Credits.
   - The web version doesn't use your location. It marks your city using your browser's time zone, and sends nothing anywhere.
-- **Two Degrees:**
+- **Two Above:**
   - Your cities stay on your device.
   - To get the weather, the app and its widgets send the coordinates of your cities to Open-Meteo, along with any place names you search for. The same coordinates go to Open-Meteo for air quality and pollen, and, for a city you view, for its past weather (to work out normals and records).
   - For cities in the United States, the app sends the city's coordinates, rounded to about a kilometre, to the US National Weather Service, to get its severe weather alerts.
   - The rain map loads from GitHub Pages, its map code from cdnjs (Cloudflare), its radar images from RainViewer and its map from OpenFreeMap. They receive the area of the map you're looking at, as any online map does.
   - Notifications are off unless you turn them on. When they're on, the app checks the forecast and alerts for My Location (or your first city) in the background, as often as your device allows, and decides on your device whether to notify you. Nothing about the notifications is sent to me.
-  - If you choose "Use My Location" (Two Degrees asks once, after you agree to these terms), it shows the weather where you are, first in your cities. Your device asks your permission first; on the web, your browser does. Your location is rounded to about a kilometre and sent only to the weather services described above (Open-Meteo, and the US National Weather Service for places in the United States), to get its weather and alerts, and to name the city you're in, to your device's own location service (Apple's on Mac, iPhone and iPad, your phone's on Android; on the web, Open-Meteo). When those can't name it, the app uses its built-in GeoNames city list, on your device. The place it finds is kept on your device with your cities and removed when you turn Use My Location off. It is never sent to me. Turn it off any time in Two Degrees' settings.
+  - If you choose "Use My Location" (Two Above asks once, after you agree to these terms), it shows the weather where you are, first in your cities. Your device asks your permission first; on the web, your browser does. Your location is rounded to about a kilometre and sent only to the weather services described above (Open-Meteo, and the US National Weather Service for places in the United States), to get its weather and alerts, and to name the city you're in, to your device's own location service (Apple's on Mac, iPhone and iPad, your phone's on Android; on the web, Open-Meteo). When those can't name it, the app uses its built-in GeoNames city list, on your device. The place it finds is kept on your device with your cities and removed when you turn Use My Location off. It is never sent to me. Turn it off any time in Two Above's settings.
   - The web version, at bradcowdrey.com/two-degrees, loads from GitHub Pages, along with the GeoNames city list it uses to name places.
 - **Updates:**
   - The Mac apps contact GitHub to check for and download updates.
@@ -223,8 +223,8 @@ What each Service does:
   - App Store and TestFlight apps are updated by Apple. They contact GitHub only for the terms check below.
 - **Terms checks:**
   - Cowdrey.MD (every version, including the web) and the Meridian apps read these terms from GitHub at most once a day, to know when they change. The request sends nothing about you, your documents or your cities.
-  - Two Degrees doesn't check online; each new version of its apps carries the current terms.
-  - The web versions of Meridian and Two Degrees don't ask you to agree in the app; using them means you agree (Section 2).
+  - Two Above doesn't check online; each new version of its apps carries the current terms.
+  - The web versions of Meridian and Two Above don't ask you to agree in the app; using them means you agree (Section 2).
 - **Book and product purchases:**
   - The store you buy from handles your payment and personal details under its own privacy policy.
   - Some stores, such as Gumroad, share your name and email address with me as the seller. That information is covered by Sections 15 and 16.
@@ -296,7 +296,7 @@ To the fullest extent permitted by law:
 
 ## 18. General
 
-- **Changes.** I may update these terms by posting a new version at bradcowdrey.com/legal and changing the "Last updated" date. For a significant change, I will also note it in the apps' release notes. When the terms change, the apps ask you to agree to the new version, no more than once a month: Cowdrey.MD and the Meridian apps once they see the change online, the Two Degrees apps in their next version (Section 15, Terms checks). A change applies from the date it is posted, and continuing to use the Services after that means you accept it. Changes don't apply to a dispute that arose before they were posted.
+- **Changes.** I may update these terms by posting a new version at bradcowdrey.com/legal and changing the "Last updated" date. For a significant change, I will also note it in the apps' release notes. When the terms change, the apps ask you to agree to the new version, no more than once a month: Cowdrey.MD and the Meridian apps once they see the change online, the Two Above apps in their next version (Section 15, Terms checks). A change applies from the date it is posted, and continuing to use the Services after that means you accept it. Changes don't apply to a dispute that arose before they were posted.
 - **Whole agreement.** These terms, together with the MIT License for the source code, are the entire agreement between us about the Services.
 - **Severability.** If any part of these terms can't be enforced, it will be enforced as far as possible, and the rest stays in full effect.
 - **No waiver.** If I don't enforce a term, that doesn't waive it.
@@ -338,7 +338,7 @@ I may offer test or early versions of the apps, for example through Apple's Test
 The apps include open-source software from other people, each used under its own licence, which each app's repository on GitHub lists. Examples:
 - in Cowdrey.MD: CodeMirror, markdown-it, MathJax, Mermaid, highlight.js, DOMPurify and Lucide;
 - on Android: Kotlin and Google's AndroidX and Jetpack Compose libraries, under the Apache License 2.0;
-- in Two Degrees' rain map: MapLibre GL JS, under the BSD 3-Clause License;
+- in Two Above's rain map: MapLibre GL JS, under the BSD 3-Clause License;
 - fonts such as Inter, under the SIL Open Font License.
 
 Nothing in these terms limits your rights under those licences.
@@ -355,7 +355,7 @@ If you find a security problem in any of the Services, please email legal@bradco
 
 This table summarizes Sections 6, 9, 15 and 20 for each app. Where it and those sections differ, those sections govern.
 
-| | Cowdrey.MD | Meridian | Two Degrees |
+| | Cowdrey.MD | Meridian | Two Above |
 |---|---|---|---|
 | **What it is** | Markdown text editor | World clock and time-zone planner | Weather in °F and °C at once |
 | **Platforms** | Mac, iPhone and iPad, Android, web | Mac, iPhone, Android, web (time zones only) | Mac, iPhone and iPad, Android, web, with widgets |
@@ -377,10 +377,10 @@ This table summarizes Sections 6, 9, 15 and 20 for each app. Where it and those 
 
 ## 26. Data and credits
 
-- **Weather data** in Two Degrees is from [Open-Meteo](https://open-meteo.com), under the Creative Commons Attribution 4.0 licence (CC BY 4.0).
-- **Air quality, pollen and past weather** in Two Degrees are from Open-Meteo's air-quality and historical-weather services (data from CAMS and ERA5), under CC BY 4.0.
-- **Severe weather alerts** in Two Degrees are from the [US National Weather Service](https://www.weather.gov), a US government work in the public domain. They're shown as issued, and the National Weather Service doesn't endorse Two Degrees.
-- **Radar images** on Two Degrees' rain map are from [RainViewer](https://www.rainviewer.com). **Map tiles** are from [OpenFreeMap](https://openfreemap.org), © [OpenMapTiles](https://www.openmaptiles.org), with data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (Open Database License).
-- **The city list** built into Two Degrees is from [GeoNames](https://www.geonames.org), under CC BY 4.0. I've reduced it to places with at least 15,000 people.
+- **Weather data** in Two Above is from [Open-Meteo](https://open-meteo.com), under the Creative Commons Attribution 4.0 licence (CC BY 4.0).
+- **Air quality, pollen and past weather** in Two Above are from Open-Meteo's air-quality and historical-weather services (data from CAMS and ERA5), under CC BY 4.0.
+- **Severe weather alerts** in Two Above are from the [US National Weather Service](https://www.weather.gov), a US government work in the public domain. They're shown as issued, and the National Weather Service doesn't endorse Two Above.
+- **Radar images** on Two Above's rain map are from [RainViewer](https://www.rainviewer.com). **Map tiles** are from [OpenFreeMap](https://openfreemap.org), © [OpenMapTiles](https://www.openmaptiles.org), with data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (Open Database License).
+- **The city list** built into Two Above is from [GeoNames](https://www.geonames.org), under CC BY 4.0. I've reduced it to places with at least 15,000 people.
 - **Place names** where you are come from your device's own location service (Apple's or your phone's) or, on the web, from Open-Meteo; when those can't name a place, from the GeoNames list.
 - **Apple, iPhone, iPad, Mac, App Store and TestFlight** are trademarks of Apple Inc. **Android and Google Play** are trademarks of Google LLC. Other names belong to their owners. Their mention doesn't mean they endorse me or the Services.

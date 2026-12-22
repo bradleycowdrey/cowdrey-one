@@ -4,7 +4,7 @@
 //
 // Each picture is the real app (web/, served here) in dark mode at the device's size, as the installed app shows it:
 // its native side stood in for as in tests/e2e.cjs (the iPhone and iPad app, the Mac app), the Terms already agreed,
-// Two Degrees on the iPhone and iPad (seen by its link, twodegrees://), Meridian and Two Degrees on the Mac, and
+// Two Above on the iPhone and iPad (seen by its link, twodegrees://), Meridian and Two Above on the Mac, and
 // GitHub's releases API answered here with each app's notes. Nothing goes to the network.
 //
 // Run (after npm ci and npx playwright install chromium):
@@ -56,8 +56,8 @@ const DEVICES = {
   ipad: { w: 1032, h: 1376, scale: 2, touch: true, safe: { top: 24, bottom: 20 }, name: 'iPad' },
   mac: { w: 1180, h: 872, scale: 2, touch: false, safe: { top: 0, bottom: 0 }, name: 'Mac' },
 };
-// What's on each device: the iPhone and iPad app sees Two Degrees by its link; the Mac app sees Meridian on the Mac,
-// and not yet Two Degrees, the app on the Mac App Store, so Get Every App shows the way to get it there.
+// What's on each device: the iPhone and iPad app sees Two Above by its link; the Mac app sees Meridian on the Mac,
+// and not yet Two Above, the app on the Mac App Store, so Get Every App shows the way to get it there.
 const INSTALLED = {
   iphone: { twodegrees: true },
   ipad: { twodegrees: true },
@@ -84,8 +84,9 @@ const RELEASES = {
   meridian: { v: '2.1.4', at: '2026-11-13T18:30:00Z', notes: `- **Soft edges:** each city's photo fades gently into the background at the edge of its row, and every hour tile has a thin, softly blurred outline instead of a hard edge. In the panel and the widgets.
 - **Widgets laid out like the panel:** compact text, slim hour tiles and the city photo showing between them.
 - **Widgets show more:** whether each city is working, off hours or on a weekend, with off-hours tiles dimmed.` },
-  'two-degrees': { v: '2.3.5', at: '2026-11-21T16:45:00Z', notes: `- **Two Degrees for Mac is on the Mac App Store.** The iPhone app's "Get Two Degrees for Mac" link now opens it.
-- **Android widgets like the iPhone's:** the other unit beside the reading, and today's range in both units.` },
+  'two-degrees': { v: '2.4.0', at: '2026-11-21T16:45:00Z', notes: `- **Two Degrees is now Two Above.** Same app, same cities and settings, a new name everywhere.
+- **Highlights:** a short card under the reading with what's worth knowing in the next five days.
+- **Temperature | Rain | Wind:** one small switch on the hourly card.` },
   bearings: { v: '2.4.0', at: '2026-11-22T14:10:00Z', notes: `- **Android map:** place names no longer show as white blocks.
 - **Extra Large** shows bigger numbers in its summary row, on every platform.
 - **Widgets:** cleaner sun and moon marks that stay clear of N, E, S and W.` },

@@ -99,7 +99,7 @@ main { padding: calc(var(--safe-t) + 12px) 0 calc(var(--safe-b) + 112px); margin
 .group-foot { margin: 8px 16px 0; font-size: 13px; line-height: 1.4; color: var(--ink-2); }
 .group-foot a { color: var(--clay-text); }
 
-/* ---------- Featured carousel: each app on its own sky, as Two Degrees puts each city on its own ---------- */
+/* ---------- Featured carousel: each app on its own sky, as Two Above puts each city on its own ---------- */
 .carousel { display: grid; grid-auto-flow: column; grid-auto-columns: 100%; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
   scrollbar-width: none; margin: -12px -20px -18px; padding: 16px 20px 26px; scroll-padding: 0 20px; overscroll-behavior-x: contain; }
 .carousel::-webkit-scrollbar { display: none; }
@@ -192,7 +192,7 @@ button.meta { text-align: left; }
 .round svg { width: 17px; height: 17px; }
 .link-button { color: var(--clay-text); font-size: 16px; }
 
-/* ---------- Tiles (the detail tiles of Two Degrees) ---------- */
+/* ---------- Tiles (the detail tiles of Two Above) ---------- */
 .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .tile { background: var(--card); border-radius: 20px; padding: 14px 14px 16px; box-shadow: var(--shadow); min-width: 0; }
 .tile .k { display: flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; color: var(--ink-2); }

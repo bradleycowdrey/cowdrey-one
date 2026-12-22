@@ -17,7 +17,7 @@ Made by <a href="https://bradcowdrey.com">Bradley Cowdrey · bradcowdrey.com</a>
 ---
 
 **Free and open source** under the [MIT License](LICENSE), © 2026 Bradley Cowdrey, like every app it lists (Bearings,
-Two Degrees, Meridian, Cowdrey.MD, Cowdrey.PDF and Golden Hour), each in its own repository.
+Two Above, Meridian, Cowdrey.MD, Cowdrey.PDF and Golden Hour), each in its own repository.
 
 ## What it does
 
@@ -41,7 +41,7 @@ Two Degrees, Meridian, Cowdrey.MD, Cowdrey.PDF and Golden Hour), each in its own
 - **Only what’s really installed.** Cowdrey One never marks an app as installed because Get was tapped: opening the
   App Store or starting a download doesn’t mean the app was installed. The Mac and Android apps see every app. iOS
   doesn’t let one app see which others are installed, so the iPhone app can only ask whether an app’s own link (its
-  URL scheme, `scheme` in `catalog.js`) opens: today that’s Two Degrees (`twodegrees://`). An app that adds a URL
+  URL scheme, `scheme` in `catalog.js`) opens: today that’s Two Above (`twodegrees://`). An app that adds a URL
   scheme, with it in `catalog.js`, is seen too. A browser sees none, so it shows Get for every app.
 - **Library:** the apps Cowdrey One sees on this device, with Open; the rest, with Get; and, in the Mac and Android
   apps, **updates** for downloads (`.dmg` and APK) when a newer release appears on the app’s GitHub repository. The
@@ -75,7 +75,7 @@ One web app in `web/`, with no build step and no dependencies at run time:
 | `web/index.html`, `app.css`, `app.js` | The interface: Discover, Library, Share, app pages, Get Every App. |
 | `web/manifest.webmanifest`, `sw.js` | Install to the Home Screen, Dock or desktop, and open offline. |
 | `web/apps/*.png` | Each app’s icon, cropped from its repository. |
-| `web/apps/shots/*.webp` | Each app’s iPhone App Store screenshots, 600 px wide, copied from its repository: Cowdrey.PDF, Cowdrey.MD and Golden Hour `docs/app-store`, Two Degrees `appstore/screenshots`, and Meridian and Bearings the `ci-appstore` branch their App Store workflow writes. |
+| `web/apps/shots/*.webp` | Each app’s iPhone App Store screenshots, 600 px wide, copied from its repository: Cowdrey.PDF, Cowdrey.MD and Golden Hour `docs/app-store`, Two Above the `appstore-screenshots` branch and Meridian and Bearings the `ci-appstore` branch their App Store workflows write. |
 | `tests/sync-app-shots.py` | Refreshes those copies from each app’s repository (`npm run shots`), so Cowdrey One shows each app’s current pictures. Run it when an app remakes its App Store pictures, then `npm run screens` and `npm test`. |
 | `web/fonts/fraunces.woff2`, `web/vendor/qrcode.js` | Fraunces (SIL Open Font License) and qrcode-generator (MIT). |
 | `desktop/` | The **Tauri 2** shell that wraps `web/` as the Mac, iPhone, iPad and Android app, as for Cowdrey.MD and Cowdrey.PDF. |

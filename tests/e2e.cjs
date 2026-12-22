@@ -135,7 +135,7 @@ async function open(ctx, url, errors, name) {
     check((await p.$$('#all-apps .row.app')).length === C.apps.length, 'All Apps lists every app');
     check(await p.evaluate(() => window.CowdreyOne.platform()) === 'ios', 'an iPhone is detected as iOS');
     const tdHref = await p.getAttribute('#all-apps [data-id="two-degrees"] a.pill', 'href');
-    check(/apps\.apple\.com/.test(tdHref), 'Two Degrees offers the App Store on iPhone');
+    check(/apps\.apple\.com/.test(tdHref), 'Two Above offers the App Store on iPhone');
     check((await p.textContent('#all-apps [data-id="golden-hour"] .pill')).trim() === 'Open', 'a web-only app offers Open, in the browser');
     const [popup] = await Promise.all([ctx.waitForEvent('page'), p.click('#all-apps [data-id="bearings"] a.pill')]);
     await popup.close();
@@ -184,7 +184,7 @@ async function open(ctx, url, errors, name) {
     const p = await open(ctx, base + '#library', errors, 'android');
     await p.waitForTimeout(1500);
     check(await p.evaluate(() => window.CowdreyOne.platform()) === 'android', 'an Android phone is detected as Android');
-    check(/\.apk$/.test(await p.getAttribute('#all-apps [data-id="two-degrees"] a.pill', 'href')), 'Two Degrees offers its APK on Android');
+    check(/\.apk$/.test(await p.getAttribute('#all-apps [data-id="two-degrees"] a.pill', 'href')), 'Two Above offers its APK on Android');
     check(await p.evaluate(() => window.CowdreyOne.state('bearings').s) === 'get', 'a list kept by an earlier version doesn’t count Bearings as installed');
     check(await p.evaluate(() => localStorage.getItem('cowdrey-one.installed')) === '{}', '… and that list is dropped');
     check(await p.isHidden('.tab .badge'), 'no update is claimed for an app a browser can’t see');
@@ -314,7 +314,7 @@ async function open(ctx, url, errors, name) {
     if (name === 'Mac') {
       await p.evaluate(() => document.querySelector('.side-item[data-tab="discover"]').click()); await p.waitForTimeout(250);
       const mas = C.apps.find((a) => a.id === 'two-degrees').platforms.mac.get.find((o) => o.kind === 'macappstore').url;
-      check((await p.getAttribute('#all-apps [data-id="two-degrees"] a.pill', 'href')) === mas, 'Mac: Two Degrees opens the Mac App Store');
+      check((await p.getAttribute('#all-apps [data-id="two-degrees"] a.pill', 'href')) === mas, 'Mac: Two Above opens the Mac App Store');
       check((await p.getAttribute('#all-apps [data-id="bearings"] a.pill', 'href')) === C.apps.find((a) => a.id === 'bearings').platforms.web.get[0].url, 'Mac: Bearings opens on the web');
     }
     await ctx.close();
@@ -471,7 +471,7 @@ async function open(ctx, url, errors, name) {
     const mas = C.apps.find((a) => a.id === 'two-degrees').platforms.mac.get.find((o) => o.kind === 'macappstore').url;
     const webOf = (id) => C.apps.find((a) => a.id === id).platforms.web.get[0].url;
     check(!(await p.$('#setup-slot .ring')) && /6 free apps/.test(await p.textContent('#setup-slot')), 'no count, just the six apps it lists');
-    check((await p.getAttribute('#all-apps [data-id="two-degrees"] a.pill', 'href')) === mas && /^https:\/\/apps\.apple\.com\/app\/id\d+/.test(mas), `Two Degrees’ Get goes to its Mac App Store page (${mas})`);
+    check((await p.getAttribute('#all-apps [data-id="two-degrees"] a.pill', 'href')) === mas && /^https:\/\/apps\.apple\.com\/app\/id\d+/.test(mas), `Two Above’ Get goes to its Mac App Store page (${mas})`);
     const masApp = 'macappstore://apps.apple.com/app/id' + mas.match(/\/id(\d+)/)[1];
     await p.click('#all-apps [data-id="two-degrees"] a.pill'); await p.waitForTimeout(300);
     check((await calls(p)).includes('url:' + masApp) && !(await calls(p)).includes('url:' + mas) && /Mac App Store/.test(await p.textContent('.toast')), `… which it opens in the App Store app (${masApp}), not the browser`);
@@ -490,7 +490,7 @@ async function open(ctx, url, errors, name) {
     check(await p.evaluate(() => Math.round(document.querySelector('.sheet').getBoundingClientRect().top)) === 0, 'its sheets hang from the top of the window, as a Mac sheet does');
     check(!/installed|Install/.test(sheet) && !(await p.$('.sheet .reading')), 'Get Every App has no count and no Install All');
     check((await p.$$('.sheet #setup-rows .row')).length === C.apps.length, '… and lists every app');
-    check((await p.textContent('.sheet [data-act="bulk"]')).trim() === 'Get Two Degrees on the Mac App Store', 'its button opens the one app on the Mac App Store');
+    check((await p.textContent('.sheet [data-act="bulk"]')).trim() === 'Get Two Above on the Mac App Store', 'its button opens the one app on the Mac App Store');
     const before = (await calls(p)).length;
     await p.click('.sheet [data-act="bulk"]'); await p.waitForTimeout(400);
     check((await calls(p)).slice(before).join() === 'url:' + masApp, '… in the Mac App Store app, and nothing else');
@@ -500,7 +500,7 @@ async function open(ctx, url, errors, name) {
     check(!(await p.$('.sheet .get-row use[href="#i-mac"]')) && /isn’t on the Mac App Store yet/.test(await p.textContent('.sheet')), '… with no Mac download, just a note');
     await p.keyboard.press('Escape'); await p.waitForTimeout(500);
     await p.click('#all-apps [data-id="two-degrees"] .main'); await p.waitForTimeout(600);
-    check(/Mac App Store/.test(await p.textContent('.sheet .get-row.here')) && (await p.getAttribute('.sheet .get-row.here a.pill', 'href')) === mas, 'Two Degrees’ page offers the Mac App Store');
+    check(/Mac App Store/.test(await p.textContent('.sheet .get-row.here')) && (await p.getAttribute('.sheet .get-row.here a.pill', 'href')) === mas, 'Two Above’ page offers the Mac App Store');
     await p.keyboard.press('Escape'); await p.waitForTimeout(500);
     await p.click('.side-item[data-tab="library"]'); await p.waitForTimeout(300);
     check(!(await p.$('#view-library .reading')) && /Version 2\.1\.4 · On this Mac/.test(await p.textContent('#view-library')), 'the Library lists Meridian as on this Mac, with no count');
@@ -541,7 +541,7 @@ async function open(ctx, url, errors, name) {
   console.log('Android app');
   {
     const { ctx, p } = await nativeApp('android-app', { ...devices['Pixel 7'] }, { 'com.bradcowdrey.twodegrees': '1.0.0' });
-    check(await p.evaluate(() => window.CowdreyOne.state('two-degrees').s) === 'update', 'an older Two Degrees on the phone shows as an update');
+    check(await p.evaluate(() => window.CowdreyOne.state('two-degrees').s) === 'update', 'an older Two Above on the phone shows as an update');
     await p.click('#setup-slot [data-act="setup"]'); await p.waitForTimeout(400);
     check((await p.textContent('.sheet [data-act="bulk"]')).trim() === 'Install All (4)', 'Install All covers the four Android apps');
     await p.click('.sheet [data-act="bulk"]'); await p.waitForTimeout(1500);
@@ -580,7 +580,7 @@ async function open(ctx, url, errors, name) {
     check(!(await p.$('.sheet')), 'no “Allow Cowdrey One to install apps” sheet');
     check(await p.evaluate(() => window.CowdreyOne.state('bearings').s) === 'get', 'opening Google Play doesn’t mark Bearings as installed');
     check((await p.textContent('#all-apps [data-id="meridian"] .pill')).trim() === 'Open', 'Meridian, installed from Google Play, shows Open');
-    check(await p.evaluate(() => window.CowdreyOne.state('two-degrees').s) === 'done' && (await p.textContent('#all-apps [data-id="two-degrees"] .pill')).trim() === 'Open', 'an older Two Degrees shows Open, not Update: Google Play keeps apps up to date');
+    check(await p.evaluate(() => window.CowdreyOne.state('two-degrees').s) === 'done' && (await p.textContent('#all-apps [data-id="two-degrees"] .pill')).trim() === 'Open', 'an older Two Above shows Open, not Update: Google Play keeps apps up to date');
     check(await p.isHidden('.tab .badge'), '… so there’s no update badge');
     await p.click('#all-apps [data-id="meridian"] [data-act="launch"]'); await p.waitForTimeout(200);
     check((await calls(p)).includes('open:com.bradcowdrey.meridian'), 'Open opens Meridian');
@@ -678,21 +678,21 @@ async function open(ctx, url, errors, name) {
     await ctx.close();
   }
 
-  console.log('iPhone app, with Two Degrees installed');
+  console.log('iPhone app, with Two Above installed');
   {
     const { ctx, p } = await nativeApp('iphone-app-2', { ...devices['iPhone 15 Pro'] }, { twodegrees: true });
     check((await calls(p)).includes('canOpen'), 'it asks iOS which apps’ links open');
-    check(await p.evaluate(() => window.CowdreyOne.state('two-degrees').s) === 'done', 'it sees Two Degrees, by its link');
+    check(await p.evaluate(() => window.CowdreyOne.state('two-degrees').s) === 'done', 'it sees Two Above, by its link');
     check((await p.textContent('#all-apps [data-id="two-degrees"] .pill')).trim() === 'Open', '… and offers Open');
     check((await p.textContent('#all-apps [data-id="bearings"] .pill')).trim() === 'Get', 'an app it can’t see still says Get');
     await p.click('#all-apps [data-id="two-degrees"] [data-act="launch"]'); await p.waitForTimeout(200);
-    check((await calls(p)).includes('open:twodegrees'), 'Open opens Two Degrees');
+    check((await calls(p)).includes('open:twodegrees'), 'Open opens Two Above');
     await p.click('#setup-slot [data-act="setup"]'); await p.waitForTimeout(400);
     const onStore2 = C.apps.filter((a) => a.platforms.ios && a.platforms.ios.get[0].kind === 'appstore').length;
-    check((await p.textContent('.sheet [data-act="bulk"]')).trim() === `Get All (${onStore2 - 1})`, 'Get All leaves out Two Degrees, which is already here');
+    check((await p.textContent('.sheet [data-act="bulk"]')).trim() === `Get All (${onStore2 - 1})`, 'Get All leaves out Two Above, which is already here');
     await p.keyboard.press('Escape'); await p.waitForTimeout(500);
     await p.click('.tab[data-tab="library"]'); await p.waitForTimeout(300);
-    check((await p.textContent('#view-library .section-head h2')).trim() === 'On This iPhone', 'the Library lists Two Degrees as on this iPhone');
+    check((await p.textContent('#view-library .section-head h2')).trim() === 'On This iPhone', 'the Library lists Two Above as on this iPhone');
     check((await p.$$('#view-library .group')).length >= 2 && /More Apps/.test(await p.textContent('#view-library')), '… and the rest as More Apps, not “not on this iPhone”');
     await ctx.close();
   }

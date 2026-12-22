@@ -134,12 +134,12 @@ window.CATALOG = {
       id: 'two-degrees',
       bundle: 'com.bradcowdrey.twodegrees',      // Android package and Mac bundle ID
       macApp: 'TwoDegrees.app',
-      scheme: 'twodegrees',      // its link (URL scheme): lets the iPhone app see whether Two Degrees is installed
-      name: 'Two Degrees',
+      scheme: 'twodegrees',      // its link (URL scheme): lets the iPhone app see whether Two Above is installed
+      name: 'Two Above',
       subtitle: 'The weather in °F and °C at once',
       headline: 'Two scales. One forecast.',
       category: 'Weather',
-      version: '2.3.5',
+      version: '2.4.0',
       repo: 'bradleycowdrey/two-degrees',
       page: 'https://bradcowdrey.com/two-degrees',
       sky: ['#72AAE9', '#204294'],

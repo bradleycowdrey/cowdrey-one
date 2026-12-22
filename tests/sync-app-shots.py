@@ -29,9 +29,10 @@ WIDTH = 600              # what Cowdrey One keeps
 SOURCES = {
     'cowdrey-pdf': ('bradleycowdrey/cowdrey-pdf', 'main', 'docs/app-store/iphone-*.png'),
     'cowdrey-md': ('bradleycowdrey/cowdrey-md', 'main', 'docs/app-store/iphone-*.png'),
-    # Meridian's and Bearings' App Store workflows write each run's pictures to their ci-appstore branch.
+    # Meridian's and Bearings' App Store workflows write each run's pictures to their ci-appstore branch, and Two
+    # Above's to its appstore-screenshots branch (its repository keeps the app's first name, two-degrees).
     'meridian': ('bradleycowdrey/meridian', 'ci-appstore', 'screenshots/[0-9]*.png'),
-    'two-degrees': ('bradleycowdrey/two-degrees', 'main', 'appstore/screenshots/iphone-*.png'),
+    'two-degrees': ('bradleycowdrey/two-degrees', 'appstore-screenshots', 'framed/iphone-*.png'),
     'bearings': ('bradleycowdrey/bearings', 'ci-appstore', 'iphone-[0-9]-*.png'),
     'golden-hour': ('bradleycowdrey/golden-hour', 'main', 'docs/app-store/iphone-*.png'),
 }
