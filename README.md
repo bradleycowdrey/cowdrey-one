@@ -1,18 +1,18 @@
 <p align="center"><img src="docs/icon.png" width="128" alt="Cowdrey One icon"></p>
 
-<h1 align="center">Cowdrey One</h1>
+<h1 align="center">Cowdrey One™</h1>
 <p align="center"><b>Every app, one place.</b><br>
 All of Bradley Cowdrey’s free apps, with the right download for the device you’re on: iPhone and iPad, Android, Mac or the web.<br>
 Made by <a href="https://bradcowdrey.com">Bradley Cowdrey · bradcowdrey.com</a></p>
 
 <p align="center">
-  <img src="docs/iphone-discover.png" width="250" alt="Cowdrey One on iPhone in dark mode: Discover, with Bearings featured on its own blue sky with a compass, and the floating tab bar.">
+  <img src="docs/iphone-discover.png" width="250" alt="Cowdrey One on iPhone in dark mode: Discover, with Cowdrey.PDF featured, and the floating tab bar.">
   &nbsp;
-  <img src="docs/iphone-app.png" width="250" alt="Bearings’ page in Cowdrey One: its compass on the sky, Get and Share buttons, the version, price and platforms, and What’s New from its GitHub release.">
+  <img src="docs/iphone-app.png" width="250" alt="Meridian’s page in Cowdrey One: its App Store pictures in a row, Get and Share buttons, the version, price and platforms, and What’s New.">
   &nbsp;
-  <img src="docs/iphone-library.png" width="250" alt="The Library on iPhone: 1 of 6 apps, Two Degrees on this iPhone with a check, and the apps not yet on it with Get buttons.">
+  <img src="docs/iphone-library.png" width="250" alt="The Library on iPhone: Two Above on this iPhone with an Open button, and more apps with Get buttons.">
 </p>
-<p align="center"><img src="docs/mac-discover.png" width="780" alt="Cowdrey One on a Mac in dark mode: a sidebar with Discover, Library and Get on Your Phone and every app, featured cards for Bearings, Two Degrees and Meridian with live world clocks, and the set-up card showing 2 of 6 apps."></p>
+<p align="center"><img src="docs/mac-discover.png" width="780" alt="Cowdrey One on a Mac in dark mode: a sidebar with Discover, Library, Get on Your Phone and every app, and featured cards for Cowdrey.PDF, Cowdrey.MD and Meridian."></p>
 
 ---
 

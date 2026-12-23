@@ -125,7 +125,9 @@ async function open(ctx, url, errors, name) {
     const { ctx, seen } = await context(browser, base, { ...devices['iPhone 15 Pro'] }, current);
     const p = await open(ctx, base, errors, 'iphone');
     check(await p.isVisible('.sheet [data-act="agree"]'), 'first launch asks to agree to the Terms');
-    check((await p.textContent('#view-discover .brandbar')).trim() === 'Cowdrey One', 'the Cowdrey One label is at the top of the screen');
+    check((await p.textContent('#view-discover .brandbar')).trim() === 'Cowdrey One™', 'the Cowdrey One label, with its ™, is at the top of the screen');
+    check((await p.textContent('.sheet #sheet-title')).trim() === 'Welcome to Cowdrey One™', '… and the first launch shows the ™ under the logo');
+    check((await p.$$('.tm:not([aria-hidden="true"])')).length === 0, '… and screen readers skip the ™');
     await p.keyboard.press('Escape'); await p.waitForTimeout(300);
     check(await p.isVisible('.sheet [data-act="agree"]'), 'the Terms sheet stays until Continue');
     await p.click('[data-act="agree"]'); await p.waitForTimeout(600);
@@ -234,6 +236,7 @@ async function open(ctx, url, errors, name) {
     const downloads = [];
     p.on('download', (d) => downloads.push(d.url()));
     check(!(await p.isVisible('#view-discover .brandbar')), 'the Mac shows the name in the sidebar, not above the title');
+    check((await p.textContent('.side-brand')).trim() === 'Cowdrey One™', '… with its ™');
     await p.click('#setup-slot [data-act="setup"]'); await p.waitForTimeout(500);
     const label = (await p.textContent('.sheet [data-act="bulk"]')).trim();
     check(label === 'Download All (5)', `Get Every App offers Download All for the five Mac apps (${label})`);

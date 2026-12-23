@@ -459,7 +459,9 @@
   }
 
   /* ---------- Discover ---------- */
-  const brand = () => `<div class="brandbar"><img src="icon-192.png" alt=""><span>Cowdrey One</span></div>`;
+  // The trademark sign, wherever the logo is shown. Hidden from screen readers, which would read it out each time.
+  const TM = '<sup class="tm" aria-hidden="true">™</sup>';
+  const brand = () => `<div class="brandbar"><img src="icon-192.png" alt=""><span>Cowdrey One${TM}</span></div>`;
   const dateLine = () => new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
   const platIcons = (a) => `<span class="plats" aria-label="On ${SHOWN.filter((p) => offered(a, p)).map((p) => PLAT[p].name).join(', ')}">${SHOWN.filter((p) => offered(a, p)).map((p) => icon(PLAT[p].icon, p === plat() ? 'here' : '')).join('')}</span>`;
   // An app's label ("New", "Preview"). The App Store versions leave out "Preview", which reads as a beta there
@@ -509,7 +511,7 @@
   function installBanner() {
     if (standalone || store.get('bannerDismissed', false) || !isPhone()) return '';
     const how = 'Keep every app one tap away.';
-    return `<div class="banner"><img src="icon-192.png" alt=""><div class="main"><b>Add to Home Screen</b>${how}</div>
+    return `<div class="banner"><span class="mark"><img src="icon-192.png" alt="">${TM}</span><div class="main"><b>Add to Home Screen</b>${how}</div>
       ${installEvent ? `<button class="pill solid" data-act="install">Install</button>` : `<button class="pill" data-act="tab" data-tab="share">How</button>`}
       <button class="round" data-act="dismiss-banner" aria-label="Dismiss">${icon('x')}</button></div>`;
   }
@@ -804,7 +806,7 @@
   }
 
   function allowPage() {
-    return `<div class="welcome" style="padding-top:44px"><img src="icon-192.png" alt=""><h2 id="sheet-title">Allow Cowdrey One to install apps</h2>
+    return `<div class="welcome" style="padding-top:44px"><img src="icon-192.png" alt=""><h2 id="sheet-title">Allow Cowdrey One${TM} to install apps</h2>
         <p style="color:var(--ink-2);margin:-8px 0 20px">Android asks this once. Tap Open Settings, turn on <b>Allow from this source</b>, then come back and tap Install again.</p>
         <button class="button wide" data-act="allow-settings">Open Settings</button>
         <p style="margin:14px 0 18px"><button class="link-button" data-act="close">Not Now</button></p></div>`;
@@ -820,14 +822,14 @@
         ${APPLE_STORE ? '' : `<a class="row info tap" href="${C.developer.github}" target="_blank" rel="noopener" data-act="ext"><span class="k" style="color:var(--clay-text)">Every app on GitHub</span><span class="v"></span>${icon('chevron', 'chev')}</a>`}
         ${C.hubRepo ? `<a class="row info tap" href="https://github.com/${esc(C.hubRepo)}" target="_blank" rel="noopener" data-act="ext"><span class="k" style="color:var(--clay-text)">Cowdrey One’s code</span><span class="v" style="color:var(--ink-2)">MIT License</span>${icon('chevron', 'chev')}</a>` : ''}
         <a class="row info tap" href="${C.termsUrl}" target="_blank" rel="noopener" data-act="ext"><span class="k" style="color:var(--clay-text)">Terms of Use and Privacy</span><span class="v"></span>${icon('chevron', 'chev')}</a></div>
-      <p class="group-label">Cowdrey One</p><div class="group">
+      <p class="group-label">Cowdrey One${TM}</p><div class="group">
         <div class="row info"><span class="k">Version</span><span class="v">${VERSION}</span></div>
         <div class="row info"><span class="k">Apps</span><span class="v">${APPS.length}</span></div>
         <div class="row info"><span class="k">Made by</span><span class="v">© ${new Date().getFullYear()} Bradley Cowdrey</span></div></div>
       ${promise()}</div>`;
   }
   function welcomePage() {
-    return `<div class="welcome"><img src="icon-192.png" alt=""><h2 id="sheet-title">Welcome to Cowdrey One</h2>
+    return `<div class="welcome"><img src="icon-192.png" alt=""><h2 id="sheet-title">Welcome to Cowdrey One${TM}</h2>
         <div class="feat">${icon('stack')}<div><b>Every app in one place</b><span>Bradley Cowdrey’s free apps, each with the right download for ${esc(thisDevice())}.</span></div></div>
         <div class="feat">${icon('refresh')}<div><b>New versions at a glance</b><span>Each app’s page shows its newest version and what’s new in it.</span></div></div>
         <div class="feat">${icon('lock')}<div><b>Private by design</b><span>No ads, no account, no tracking. Your list stays on this device.</span></div></div>
