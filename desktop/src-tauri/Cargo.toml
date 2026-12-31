@@ -18,7 +18,7 @@ tauri-build = { version = "2", features = [] }
 # appstore: the Mac App Store version (tauri.appstore.conf.json). It leaves out every way of installing other apps:
 # the Mac .dmg installer (src/mac/install.rs) and the installer plugin, as App Review asks (guidelines 2.4.5, 2.5.2).
 [features]
-appstore = []
+appstore = ["dep:objc2", "dep:objc2-app-kit", "dep:objc2-foundation"]
 
 [dependencies]
 tauri = { version = "2", features = [] }
@@ -28,6 +28,12 @@ serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 # Installing on iPhone, iPad and Android (plugins/installer): Android's package installer, the App Store page.
 tauri-plugin-installer = { path = "plugins/installer" }
+
+# The Mac App Store version finds and opens apps with macOS's own calls (src/mac/native.rs); only it uses these.
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = { version = "0.6", optional = true }
+objc2-app-kit = { version = "0.3", optional = true, default-features = false, features = ["std", "block2", "NSRunningApplication", "NSWorkspace"] }
+objc2-foundation = { version = "0.3", optional = true, default-features = false, features = ["std", "NSDictionary", "NSError", "NSObject", "NSString", "NSURL"] }
 
 [profile.release]
 codegen-units = 1

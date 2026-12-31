@@ -79,7 +79,7 @@ One web app in `web/`, with no build step and no dependencies at run time:
 | `tests/sync-app-shots.py` | Refreshes those copies from each app’s repository (`npm run shots`), so Cowdrey One shows each app’s current pictures. Run it when an app remakes its App Store pictures, then `npm run screens` and `npm test`. |
 | `web/fonts/fraunces.woff2`, `web/vendor/qrcode.js` | Fraunces (SIL Open Font License) and qrcode-generator (MIT). |
 | `desktop/` | The **Tauri 2** shell that wraps `web/` as the Mac, iPhone, iPad and Android app, as for Cowdrey.MD and Cowdrey.PDF. |
-| `desktop/src-tauri/src/mac.rs`, `src/mac/install.rs` | The Mac side: finds installed apps and versions and opens them; `install.rs` installs a `.dmg` with one click (not in the Mac App Store version). |
+| `desktop/src-tauri/src/mac.rs`, `src/mac/` | The Mac side: finds installed apps and versions and opens them (`native.rs` in the Mac App Store version, `tools.rs` in the `.dmg`); `install.rs` installs a `.dmg` with one click (not in the Mac App Store version). |
 | `desktop/src-tauri/plugins/installer` | The iPhone and Android installer: Android’s package installer (Kotlin) and the App Store page inside the app (Swift). |
 | `design/icon.svg` | The icon’s source: the family’s “C” with ONE, set exactly as Cowdrey.MD and Cowdrey.PDF set MD and PDF, in clay. |
 | `tests/e2e.cjs` | Catalog checks and end-to-end tests as an iPhone, an Android phone and a Mac, in Chromium. |
@@ -111,7 +111,8 @@ npm ci && npx playwright install chromium && npm test
 | | How | Status |
 |---|---|---|
 | **Web, and installed from the browser** | `pages.yml` publishes `web/` to https://bradleycowdrey.github.io/cowdrey-one/ (the QR code’s address, `hubUrl` in `catalog.js`). From there it installs like an app: Safari’s Share → Add to Home Screen on iPhone and iPad, Install app on Android, File → Add to Dock on the Mac. | Works once Pages publishes from Actions: Settings → Pages → Source: **GitHub Actions** (the workflow’s own token can’t turn Pages on). |
-| **Mac** | `mac-app.yml` builds a universal `.dmg`, signed and notarized with the same six Developer ID secrets as the other apps. A Mac App Store build is made with `STORE=appstore node build.mjs`, then `npx tauri build --features appstore --config src-tauri/tauri.appstore.conf.json` (no workflow builds it yet). Like the iPhone and iPad app, it names and shows no other platform, browser or system (App Review guideline 2.3.10), and it never downloads or installs another app (2.4.5, 2.5.2): Get opens the app’s Mac App Store page, or its web version. The `appstore` feature leaves the installer out of the app (`src/mac/install.rs` and the installer plugin are never registered), its capability (`capabilities/appstore.json`) has no installer permission, and it is sandboxed with outgoing connections only (`Entitlements.appstore.plist`). A future Mac App Store workflow must keep all three, sign with an Apple Distribution certificate and a Mac App Store provisioning profile, and package the `.app` (bundle target `app`, not `dmg`) with `productbuild`. | Needs the secrets added to this repository. |
+| **Mac** | `mac-app.yml` builds a universal `.dmg`, signed and notarized with the same six Developer ID secrets as the other apps. | Needs the secrets added to this repository. |
+| **Mac App Store** | `mac-app-store.yml` builds the store version (`STORE=appstore node build.mjs`, then `npx tauri build --features appstore --config src-tauri/tauri.appstore.conf.json`), signs it with certificates made for the run through the App Store Connect API and uploads it to the iPhone app’s record. On a pull request it only builds the app and tries it in the sandbox. Like the iPhone and iPad app, it names and shows no other platform, browser or system (App Review guideline 2.3.10), and it never downloads or installs another app (2.4.5, 2.5.2): Get opens the app’s Mac App Store page, or its web version. The `appstore` feature leaves the installer out of the app, its capability (`capabilities/appstore.json`) has no installer permission, and it is sandboxed with outgoing connections only (`Entitlements.appstore.plist`). It finds and opens installed apps with macOS’s own calls (`src/mac/native.rs`). | Uploads when this reaches `main`. Don’t run it again while a build is in review: it replaces the last build’s certificates. |
 | **iPhone and iPad** | `ios-app.yml` builds, signs and uploads to TestFlight with the App Store Connect API key, as for Cowdrey.PDF; it registers the bundle ID `com.bradcowdrey.cowdreyone` if needed. Then `testflight-public.yml` adds the build to the “Public” tester group, sends it to beta App Review and prints the public TestFlight link. | Needs the key secrets, and an App Store Connect app record (Apps, +, New App: Cowdrey One, bundle ID `com.bradcowdrey.cowdreyone`, SKU `cowdrey-one`). Listing and review notes: `docs/app-store/listing.json`; screenshots (iPhone 6.9", iPad 13" and Mac): `docs/app-store/*.png`, from `npm run screens` on the [family standard](design/app-store/README.md). |
 | **Android** | `android-app.yml` builds the APK, signed with the upload key secrets, for the GitHub release. | Needs the keystore secrets. |
 | **Google Play** | The same workflow builds the Google Play version as an App Bundle (`STORE=play`): each app comes from its Google Play page, with no APKs and no Install All. Runs started by hand on `main` send it to the closed test; `play-listing.yml` sends the store listing in `docs/play`. | Closed test, coming soon. Needs `PLAY_SERVICE_ACCOUNT_JSON` and the keystore secrets; Play Console steps and App content answers in [docs/play/README.md](docs/play/README.md). |
@@ -129,21 +130,9 @@ differs from the keystore's.
 
 ## Before the first release
 
-- **Mac App Store build: native app detection.** The Mac App Store version is sandboxed, and `src/mac.rs` still
-  finds and opens apps the way the `.dmg` version does: it runs `/usr/bin/plutil` on each app’s `Info.plist`,
-  `/usr/bin/open -b` to open one, and reads `$HOME` for `~/Applications`. In the sandbox `$HOME` is the app’s
-  container (`~/Library/Containers/com.bradcowdrey.cowdreyone/Data`), so `~/Applications` is never found, and
-  launching command-line tools from a sandboxed app is something App Review questions. Before the Mac App Store
-  build is submitted, the `appstore` build should use native APIs instead (not done here, since it can only be
-  compiled and tried on a Mac): `NSWorkspace.shared.urlForApplication(withBundleIdentifier:)` to find each app by its
-  bundle ID wherever it is (no folder scan), `NSBundle(url:).infoDictionary["CFBundleShortVersionString"]` for its
-  version, `NSWorkspace.shared.openApplication(at:configuration:)` to open it, and, if a home folder is still needed,
-  the real one from `getpwuid(getuid())->pw_dir`, not `$HOME` (for example with the `objc2-app-kit` and
-  `objc2-foundation` crates, behind `#[cfg(feature = "appstore")]`). All of these work in the sandbox with no
-  extra entitlement.
-
-- **Terms:** add Cowdrey One to `TERMS.md` in cowdrey-md (Sections 6, 15 and 25), like the other apps; its code is
-  under the MIT License like theirs. Then sync the copy here.
+- **App Store pages:** `app-store-listing.yml` fills them in from `docs/app-store` (text, pictures, category, age
+  rating, price, review notes) and attaches the newest builds. By hand in App Store Connect: App Privacy (“Data Not
+  Collected”), the App Review phone number, and **Add for Review**, which nothing here does.
 - **App Review:** an iPhone app that mostly links to other apps can be turned down under Guideline 4.2 (minimum
   functionality). The web app, installed from Safari, needs no review. The iPhone app leaves Android out of its
   screens, as App Review asks.

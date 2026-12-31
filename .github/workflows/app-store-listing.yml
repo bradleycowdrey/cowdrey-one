@@ -1,0 +1,48 @@
+name: App Store listing
+
+# Fills in the App Store pages (iPhone, iPad and Mac) from docs/app-store and attaches the newest builds.
+# It never submits anything for review: that is done by hand in App Store Connect.
+on:
+  push:
+    branches: [main]
+    paths:
+      - docs/app-store/**
+      - .github/scripts/app_store_listing.py
+      - .github/workflows/app-store-listing.yml
+  # After an upload, only that build is attached.
+  workflow_run:
+    workflows: ['iPhone app', 'Mac App Store']
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: app-store-listing
+  cancel-in-progress: false
+
+jobs:
+  listing:
+    name: Fill in the App Store listing (never submits)
+    runs-on: ubuntu-latest
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event != 'pull_request')
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Update App Store Connect
+        env:
+          APPLE_API_ISSUER: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          APPLE_API_KEY: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          P8: ${{ secrets.APP_STORE_CONNECT_API_KEY }}
+          AFTER: ${{ github.event.workflow_run.name }}
+        run: |
+          pip install --quiet pyjwt cryptography
+          case "$AFTER" in
+            'iPhone app') MODE='--build-only ios' ;;
+            'Mac App Store') MODE='--build-only mac' ;;
+            *) MODE='' ;;
+          esac
+          python3 .github/scripts/app_store_listing.py $MODE
