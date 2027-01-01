@@ -8,5 +8,10 @@
   <true/>
   <key>com.apple.security.network.client</key>
   <true/>
+  <!-- Must match the Mac App Store provisioning profile (team 2XV97FZ86G, same bundle ID as the iPhone app). -->
+  <key>com.apple.application-identifier</key>
+  <string>2XV97FZ86G.com.bradcowdrey.cowdreyone</string>
+  <key>com.apple.developer.team-identifier</key>
+  <string>2XV97FZ86G</string>
 </dict>
 </plist>

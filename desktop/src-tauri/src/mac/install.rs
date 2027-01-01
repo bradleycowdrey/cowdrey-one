@@ -6,7 +6,8 @@
 //! catalog names, and only skips macOS's first-open check (Gatekeeper) for apps signed by Bradley Cowdrey's Apple
 //! team. Anything else keeps the quarantine flag a browser download would have, so macOS asks on first open.
 
-use super::{found_at, plist, run, Found};
+use super::tools::{found_at, plist, run};
+use super::Found;
 use serde::Serialize;
 use std::path::{Path, PathBuf};
 use std::process::Command;

@@ -1,0 +1,56 @@
+name: App Store listing
+
+# Fills in the App Store pages (iPhone, iPad and Mac) from docs/app-store and attaches the newest builds.
+# Nothing is submitted for review unless a run is started by hand with "submit" set to a platform.
+on:
+  push:
+    branches: [main]
+    paths:
+      - docs/app-store/**
+      - .github/scripts/app_store_listing.py
+      - .github/workflows/app-store-listing.yml
+  # After an upload, only that build is attached.
+  workflow_run:
+    workflows: ['iPhone app', 'Mac App Store']
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      submit:
+        description: 'Submit this version to App Review (the listing is then left as it is)'
+        type: choice
+        options: ['no', 'ios', 'mac']
+        default: 'no'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: app-store-listing
+  cancel-in-progress: false
+
+jobs:
+  listing:
+    name: ${{ inputs.submit && inputs.submit != 'no' && format('Submit {0} to App Review', inputs.submit) || 'Fill in the App Store listing' }}
+    runs-on: ubuntu-latest
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event != 'pull_request')
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Update App Store Connect
+        env:
+          APPLE_API_ISSUER: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          APPLE_API_KEY: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          P8: ${{ secrets.APP_STORE_CONNECT_API_KEY }}
+          AFTER: ${{ github.event.workflow_run.name }}
+          SUBMIT: ${{ inputs.submit }}
+        run: |
+          pip install --quiet pyjwt cryptography
+          case "$SUBMIT$AFTER" in
+            ios|mac) MODE="--submit $SUBMIT" ;;
+            'iPhone app') MODE='--build-only ios' ;;
+            'Mac App Store') MODE='--build-only mac' ;;
+            *) MODE='' ;;
+          esac
+          python3 .github/scripts/app_store_listing.py $MODE
