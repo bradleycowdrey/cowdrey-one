@@ -1,7 +1,7 @@
 name: App Store listing
 
 # Fills in the App Store pages (iPhone, iPad and Mac) from docs/app-store and attaches the newest builds.
-# It never submits anything for review: that is done by hand in App Store Connect.
+# Nothing is submitted for review unless a run is started by hand with "submit" set to a platform.
 on:
   push:
     branches: [main]
@@ -15,6 +15,12 @@ on:
     types: [completed]
     branches: [main]
   workflow_dispatch:
+    inputs:
+      submit:
+        description: 'Submit this version to App Review (the listing is then left as it is)'
+        type: choice
+        options: ['no', 'ios', 'mac']
+        default: 'no'
 
 permissions:
   contents: read
@@ -25,7 +31,7 @@ concurrency:
 
 jobs:
   listing:
-    name: Fill in the App Store listing (never submits)
+    name: ${{ inputs.submit && inputs.submit != 'no' && format('Submit {0} to App Review', inputs.submit) || 'Fill in the App Store listing' }}
     runs-on: ubuntu-latest
     if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event != 'pull_request')
     timeout-minutes: 60
@@ -38,9 +44,11 @@ jobs:
           APPLE_API_KEY: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
           P8: ${{ secrets.APP_STORE_CONNECT_API_KEY }}
           AFTER: ${{ github.event.workflow_run.name }}
+          SUBMIT: ${{ inputs.submit }}
         run: |
           pip install --quiet pyjwt cryptography
-          case "$AFTER" in
+          case "$SUBMIT$AFTER" in
+            ios|mac) MODE="--submit $SUBMIT" ;;
             'iPhone app') MODE='--build-only ios' ;;
             'Mac App Store') MODE='--build-only mac' ;;
             *) MODE='' ;;

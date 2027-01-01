@@ -1,5 +1,5 @@
-"""Fill in the Cowdrey One App Store listing through the App Store Connect API. It never submits anything for review.
-(Adapted from the same script in the Cowdrey.MD repository, without its review submission.)
+"""Fill in the Cowdrey One App Store listing through the App Store Connect API.
+(Adapted from the same script in the Cowdrey.MD repository.)
 
 Reads docs/app-store/listing.json and the screenshots beside it. Sets the category, content rights, age rating,
 price (free), availability, each version's text and screenshots and the App Review details, and attaches the newest
@@ -8,6 +8,9 @@ listing.json's "mac" section gives the Mac text and screenshots.
 
 With --build-only ios|mac (after a build uploads) it only attaches that build, so text edited by hand in App Store
 Connect is kept. A version that is with Apple or released is never touched.
+
+With --submit ios|mac it changes nothing in the listing: it checks that the version is complete and submits it to App
+Review. Only a run started by hand with that choice does this; no push or build ever submits.
 
 Each step runs on its own and reports what happened, so one refusal doesn't stop the rest.
 Environment: APPLE_API_ISSUER, APPLE_API_KEY (key ID), P8 (private key text).
@@ -169,7 +172,7 @@ def availability():
     return f'{len(terr)} territories'
 
 
-# States in which a version is with Apple or released: the script never edits, resubmits or releases it then.
+# States in which a version is with Apple or released: the script never edits or resubmits it then.
 LOCKED = ('READY_FOR_REVIEW', 'WAITING_FOR_REVIEW', 'IN_REVIEW', 'PENDING_DEVELOPER_RELEASE', 'PENDING_APPLE_RELEASE',
           'PROCESSING_FOR_APP_STORE', 'PROCESSING_FOR_DISTRIBUTION', 'ACCEPTED', 'READY_FOR_SALE', 'READY_FOR_DISTRIBUTION',
           'PREORDER_READY_FOR_SALE')
@@ -260,7 +263,8 @@ def review_phone():
         phone = ((d or {}).get('attributes') or {}).get('contactPhone')
         if phone:
             return phone
-    return None
+    d = call('GET', f'/v1/apps/{APP}/betaAppReviewDetail')['data']  # the one entered for TestFlight
+    return ((d or {}).get('attributes') or {}).get('contactPhone')
 
 
 @step('App Review contact and notes (add a phone number by hand)')
@@ -273,16 +277,16 @@ def review(v, extra=None, copy_phone=False):
         d = None
     note = ''
     if copy_phone:
-        # The macOS version gets the same contact phone as the iOS version, read from App Store Connect.
+        # The contact phone already in App Store Connect (another version's, or TestFlight's).
         if d and (d.get('attributes') or {}).get('contactPhone'):
             note = 'contact phone already set'
         else:
             phone = review_phone()
             if not phone:
-                raise ApiError('no App Review phone number to copy: the iOS version has none. Add one in App Store Connect > '
-                               f'Cowdrey One > macOS App > {VERSION} > App Review Information > Contact Information > Phone number.')
+                raise ApiError('no App Review phone number to copy. Add one in App Store Connect > '
+                               f'Cowdrey One > {VERSION} > App Review Information > Contact Information > Phone number.')
             attrs['contactPhone'] = phone
-            note = "contact phone copied from the iOS version's App Review details"
+            note = 'contact phone copied from App Store Connect'
     try:
         if d:
             call('PATCH', f"/v1/appStoreReviewDetails/{d['id']}", {'data': {'type': 'appStoreReviewDetails', 'id': d['id'], 'attributes': attrs}})
@@ -346,10 +350,74 @@ def fill_in(platform, T, build_only):
         return
     loc = version_localization(v)
     step(f'{name}: description, keywords, promotional text, URLs')(version_text.raw)(loc, T)
-    step(f'{name}: App Review contact and notes')(review.raw)(v, None, platform == 'MAC_OS')
+    step(f'{name}: App Review contact and notes')(review.raw)(v, None, True)
     for display, files in T['screenshots'].items():
         step(f'{name}: screenshots, {display}')(upload_set)(loc, display, files)
 
+
+def not_ready(v, T):
+    """What the version still lacks, in words; empty when it can be submitted."""
+    lacks = []
+    b = call('GET', f"/v1/appStoreVersions/{v['id']}/build")['data']
+    if not b or b['attributes'].get('processingState') != 'VALID':
+        lacks.append('a processed build')
+    else:
+        print(f"Build {b['attributes']['version']}, uploaded {b['attributes']['uploadedDate']}")
+    d = call('GET', f"/v1/appStoreVersions/{v['id']}/appStoreReviewDetail")['data']
+    if not ((d or {}).get('attributes') or {}).get('contactPhone'):
+        lacks.append('the App Review phone number')
+    loc = version_localization(v)
+    if loc['attributes'].get('description') != T['description']:
+        lacks.append('the description in listing.json')
+    sets = {x['attributes']['screenshotDisplayType']: x['id']
+            for x in call('GET', f"/v1/appStoreVersionLocalizations/{loc['id']}/appScreenshotSets")['data']}
+    for display, files in T['screenshots'].items():
+        shots = call('GET', f'/v1/appScreenshotSets/{sets[display]}/appScreenshots')['data'] if display in sets else []
+        done = sum((x['attributes'].get('assetDeliveryState') or {}).get('state') == 'COMPLETE' for x in shots)
+        if done != len(files):
+            lacks.append(f'{len(files)} processed {display} screenshots (it has {done})')
+    print(f"Release after approval: {v['attributes'].get('releaseType')}")
+    return lacks
+
+
+def submit(platform, T):
+    """Submits this exact version to App Review, once it is complete."""
+    name = PLATFORM_NAME[platform]
+    v, state = version_state(platform)
+    if state in LOCKED:
+        print(f'{name} {VERSION} is already {state}.')
+        return
+    if not v:
+        sys.exit(f'{name} has no version {VERSION} to submit.')
+    lacks = not_ready(v, T)
+    if lacks:
+        sys.exit(f'{name} {VERSION} was not submitted. It still needs: ' + '; '.join(lacks) + '.')
+    subs = call('GET', f'/v1/reviewSubmissions?filter[app]={APP}&filter[platform]={platform}&limit=20')['data']
+    # An earlier try that stopped half way leaves a draft: use it, rather than open a second one.
+    draft = next((x for x in subs if x['attributes'].get('state') == 'READY_FOR_REVIEW'), None)
+    if not draft:
+        draft = call('POST', '/v1/reviewSubmissions', {'data': {'type': 'reviewSubmissions', 'attributes': {'platform': platform},
+                                                               'relationships': {'app': rel('apps', APP)}}})['data']
+    items = call('GET', f"/v1/reviewSubmissions/{draft['id']}/items?include=appStoreVersion&limit=50")['data']
+    if not any((i['relationships'].get('appStoreVersion', {}).get('data') or {}).get('id') == v['id'] for i in items):
+        call('POST', '/v1/reviewSubmissionItems', {'data': {'type': 'reviewSubmissionItems', 'relationships': {
+            'reviewSubmission': rel('reviewSubmissions', draft['id']), 'appStoreVersion': rel('appStoreVersions', v['id'])}}})
+    call('PATCH', f"/v1/reviewSubmissions/{draft['id']}", {'data': {'type': 'reviewSubmissions', 'id': draft['id'], 'attributes': {'submitted': True}}})
+    for _ in range(15):
+        state = version_state(platform)[1]
+        if state in ('WAITING_FOR_REVIEW', 'IN_REVIEW'):
+            print(f'CONFIRMED: {name} {VERSION} is {state}.')
+            return
+        time.sleep(20)
+    sys.exit(f'{name} {VERSION} was sent, but App Store Connect shows {state}. Check it there.')
+
+
+if '--submit' in sys.argv:
+    try:
+        submit(*{'ios': ('IOS', L), 'mac': ('MAC_OS', L['mac'])}[sys.argv[sys.argv.index('--submit') + 1]])
+    except ApiError as e:
+        sys.exit(f'Apple refused the submission:\n{e}')
+    sys.exit(0)
 
 only = sys.argv[sys.argv.index('--build-only') + 1] if '--build-only' in sys.argv else None
 if only != 'mac':

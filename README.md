@@ -132,7 +132,8 @@ differs from the keystore's.
 
 - **App Store pages:** `app-store-listing.yml` fills them in from `docs/app-store` (text, pictures, category, age
   rating, price, review notes) and attaches the newest builds. By hand in App Store Connect: App Privacy (“Data Not
-  Collected”), the App Review phone number, and **Add for Review**, which nothing here does.
+  Collected”). To submit for review: Actions → App Store listing → Run workflow, with `submit` set to `ios` or `mac`;
+  no push or build ever submits.
 - **App Review:** an iPhone app that mostly links to other apps can be turned down under Guideline 4.2 (minimum
   functionality). The web app, installed from Safari, needs no review. The iPhone app leaves Android out of its
   screens, as App Review asks.
